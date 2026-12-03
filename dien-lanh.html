@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Điện Lạnh chính hãng (Tủ lạnh, điều hòa, máy giặt, tủ đông) — Đồ Gia Dụng Gia Đình, Hải Hưng, Ninh Bình.">
+  <title>Điện Lạnh — Đồ Gia Dụng Gia Đình</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="category.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div id="top">
+    <div id="topcontent">
+      <div id="topleft">Hotline: <b>0356709974</b> — Địa chỉ: <b>Số nhà 779, xóm 4, Hải Hưng, Ninh Bình</b></div>
+      <div id="topcontent-right">
+        <div class="list-cate"><a href="login.html">Đăng nhập</a></div>
+        <div class="list-cate"><a href="signup.html">Đăng ký</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANNER -->
+  <div id="banner">
+    <div id="banner-content">
+      <div id="logo"><a href="index.html"><img src="logo.png" alt="Logo Đồ Gia Dụng Gia Đình"></a></div>
+      <div id="deliver"><img src="ship.png" alt="Miễn phí vận chuyển"><div><b>Miễn phí vận chuyển</b><p>Bán kính 5km</p></div></div>
+      <div id="support"><img src="247.jpg" alt="Hỗ trợ 24/7"><div><b>Hỗ trợ 24/7</b><p>Hotline: 0356709974</p></div></div>
+      <div id="time"><img src="time.png" alt="Thời gian làm việc"><div><b>Thời gian làm việc</b><p>24/24 Thứ 2 – Chủ nhật</p></div></div>
+      <div id="cart"><a href="cart.html">🛒 Giỏ hàng (0)</a></div>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-section">
+    <div class="search-box">
+      <select class="search-category" aria-label="Chọn danh mục">
+        <option value="Tất cả">Tất cả danh mục</option>
+        <option value="Gas & phụ kiện">Gas &amp; phụ kiện</option>
+        <option value="Thiết bị bếp">Thiết bị bếp</option>
+        <option value="Thiết bị nước">Thiết bị nước</option>
+        <option value="Điện lạnh" selected>Điện lạnh</option>
+        <option value="Thiết bị điện tử">Thiết bị điện tử</option>
+        <option value="Thiết bị làm sạch">Thiết bị làm sạch</option>
+        <option value="Thiết bị điện">Thiết bị điện</option>
+        <option value="Gia dụng khác">Gia dụng khác</option>
+      </select>
+      <input type="text" class="search-input" placeholder="Tìm tủ lạnh, điều hòa, máy giặt, tủ đông...">
+      <button class="search-btn" aria-label="Tìm kiếm"><i class="fa fa-search"></i></button>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div id="menu">
+    <ul>
+      <li><a href="index.html">Trang chủ</a></li>
+      <li><a href="about.html">Giới thiệu</a></li>
+      <li class="dropdown">
+        <a href="#">Sản phẩm ▼</a>
+        <ul class="submenu">
+          <li><a href="gas.html">Gas &amp; phụ kiện</a></li>
+          <li><a href="bep.html">Thiết bị bếp</a></li>
+          <li><a href="nuoc.html">Thiết bị nước</a></li>
+          <li><a href="dien-lanh.html">Điện lạnh</a></li>
+          <li><a href="dien-tu.html">Thiết bị điện tử</a></li>
+          <li><a href="lam-sach.html">Thiết bị làm sạch</a></li>
+          <li><a href="dien.html">Thiết bị điện</a></li>
+          <li><a href="khac.html">Gia dụng khác</a></li>
+        </ul>
+      </li>
+      <li><a href="news.html">Tin tức</a></li>
+      <li><a href="promotions.html">Khuyến mại</a></li>
+      <li><a href="contact.html">Liên hệ</a></li>
+    </ul>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="index.html">Trang chủ</a> › <span>Điện Lạnh</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="cate-hero">
+    <div class="cate-hero-icon">❄️</div>
+    <div>
+      <h1>Điện Lạnh</h1>
+      <p>Tủ lạnh, điều hòa, máy giặt, tủ đông và các thiết bị điện lạnh gia đình</p>
+      <div class="cate-hero-bar"></div>
+    </div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <span>Lọc:</span>
+    <button class="filter-btn active" data-filter="all">Tất cả</button>
+    <button class="filter-btn" data-filter="tu-lanh">Tủ lạnh</button>
+    <button class="filter-btn" data-filter="dieu-hoa">Điều hòa</button>
+    <button class="filter-btn" data-filter="may-giat">Máy giặt</button>
+    <button class="filter-btn" data-filter="tu-dong">Tủ đông</button>
+    <select class="sort-select" aria-label="Sắp xếp sản phẩm">
+      <option value="default">Sắp xếp mặc định</option>
+      <option value="price-asc">Giá tăng dần</option>
+      <option value="price-desc">Giá giảm dần</option>
+      <option value="name-asc">Tên A–Z</option>
+    </select>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="product-section">
+    <p class="product-count"></p>
+    <div class="product-grid">
+      <div class="product-card" data-tag="tu-lanh" data-price="9500000">
+        <span class="badge-hot">HOT</span>
+        <div>
+          <img src="tulanh.jpg" alt="Tủ lạnh Inverter 315L" onerror="this.src='giadung.png'">
+          <p class="brand">Samsung</p>
+          <h3>Tủ lạnh Inverter 315L</h3>
+          <div class="stars">★★★★★</div>
+          <p class="price">9.500.000đ</p>
+          <p class="old-price">11.000.000đ</p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="dieu-hoa" data-price="12500000">
+        <span class="badge-hot">HOT</span>
+        <div>
+          <img src="giadung.png" alt="Điều hòa 12000BTU inverter" onerror="this.src='giadung.png'">
+          <p class="brand">Daikin</p>
+          <h3>Điều hòa 12000BTU inverter</h3>
+          <div class="stars">★★★★★</div>
+          <p class="price">12.500.000đ</p>
+          <p class="old-price"></p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="may-giat" data-price="8200000">
+        <span class="badge-sale">SALE</span>
+        <div>
+          <img src="giadung.png" alt="Máy giặt cửa ngang 9kg" onerror="this.src='giadung.png'">
+          <p class="brand">LG</p>
+          <h3>Máy giặt cửa ngang 9kg</h3>
+          <div class="stars">★★★★★</div>
+          <p class="price">8.200.000đ</p>
+          <p class="old-price">9.500.000đ</p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="tu-dong" data-price="5800000">
+        <span class="badge-new">MỚI</span>
+        <div>
+          <img src="giadung.png" alt="Tủ đông 200L" onerror="this.src='giadung.png'">
+          <p class="brand">Hòa Phát</p>
+          <h3>Tủ đông 200L</h3>
+          <div class="stars">★★★★☆</div>
+          <p class="price">5.800.000đ</p>
+          <p class="old-price"></p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="tu-lanh" data-price="3900000">
+        <div>
+          <img src="giadung.png" alt="Tủ lạnh mini 90L" onerror="this.src='giadung.png'">
+          <p class="brand">Electrolux</p>
+          <h3>Tủ lạnh mini 90L</h3>
+          <div class="stars">★★★★☆</div>
+          <p class="price">3.900.000đ</p>
+          <p class="old-price"></p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="dieu-hoa" data-price="8900000">
+        <span class="badge-sale">SALE</span>
+        <div>
+          <img src="giadung.png" alt="Điều hòa 9000BTU 1 chiều" onerror="this.src='giadung.png'">
+          <p class="brand">Panasonic</p>
+          <h3>Điều hòa 9000BTU 1 chiều</h3>
+          <div class="stars">★★★★☆</div>
+          <p class="price">8.900.000đ</p>
+          <p class="old-price">10.000.000đ</p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="may-giat" data-price="6500000">
+        <div>
+          <img src="giadung.png" alt="Máy giặt cửa đứng 8kg" onerror="this.src='giadung.png'">
+          <p class="brand">Toshiba</p>
+          <h3>Máy giặt cửa đứng 8kg</h3>
+          <div class="stars">★★★★☆</div>
+          <p class="price">6.500.000đ</p>
+          <p class="old-price"></p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="tu-dong" data-price="7200000">
+        <span class="badge-new">MỚI</span>
+        <div>
+          <img src="giadung.png" alt="Tủ đông nằm 300L" onerror="this.src='giadung.png'">
+          <p class="brand">Sanaky</p>
+          <h3>Tủ đông nằm 300L</h3>
+          <div class="stars">★★★★★</div>
+          <p class="price">7.200.000đ</p>
+          <p class="old-price"></p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state">
+      <div class="icon">🔍</div>
+      <p>Không tìm thấy sản phẩm phù hợp</p>
+    </div>
+  </div>
+
+  <!-- SCROLL TOP -->
+  <button id="scroll-top" aria-label="Lên đầu">↑</button>
+
+  <!-- FOOTER -->
+  <div id="footer">
+    <div id="footer-content">
+      <div class="footer-col">
+        <b>LIÊN HỆ</b>
+        <p>Số nhà 779, xóm 4, xã Hải Hưng, tỉnh Ninh Bình<br>
+        Hotline: 0356709974<br>Thứ 2 – Thứ 7: 8:00 – 17:00<br>
+        Email: duymanh10112007@gmail.com</p>
+      </div>
+      <div class="footer-col">
+        <b>DANH MỤC</b>
+        <ul>
+          <li><a href="gas.html">Gas &amp; phụ kiện</a></li>
+          <li><a href="bep.html">Thiết bị bếp</a></li>
+          <li><a href="nuoc.html">Thiết bị nước</a></li>
+          <li><a href="dien-lanh.html">Điện lạnh</a></li>
+          <li><a href="dien-tu.html">Thiết bị điện tử</a></li>
+          <li><a href="lam-sach.html">Thiết bị làm sạch</a></li>
+          <li><a href="dien.html">Thiết bị điện</a></li>
+          <li><a href="khac.html">Gia dụng khác</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <b>HỖ TRỢ KHÁCH HÀNG</b>
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="about.html">Giới thiệu</a></li>
+          <li><a href="news.html">Tin tức</a></li>
+          <li><a href="promotions.html">Khuyến mại</a></li>
+          <li><a href="contact.html">Liên hệ &amp; Chỉ đường</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <b>KẾT NỐI VỚI CỬA HÀNG</b>
+        <ul>
+          <li><a href="https://www.facebook.com/share/1Qc2URMJtp/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://zalo.me/0356709974" target="_blank" rel="noopener">Zalo (0356709974)</a></li>
+          <li><a href="https://www.youtube.com/@duymanh10112007" target="_blank" rel="noopener">Youtube</a></li>
+          <li><a href="mailto:duymanh10112007@gmail.com">Email</a></li>
+          <li><a href="https://www.tiktok.com/@duymanh_1011" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Đồ Gia Dụng Gia Đình — Số nhà 779, xóm 4, Hải Hưng, Ninh Bình
+    </div>
+  </div>
+
+  <script src="category.js"></script>
+</body>
+</html>

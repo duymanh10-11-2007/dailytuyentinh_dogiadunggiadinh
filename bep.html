@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thiết Bị Bếp chính hãng — Đồ Gia Dụng Gia Đình, Hải Hưng, Ninh Bình. Miễn phí vận chuyển bán kính 5km.">
+  <title>Thiết Bị Bếp — Đồ Gia Dụng Gia Đình</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="category.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div id="top">
+    <div id="topcontent">
+      <div id="topleft">Hotline: <b>0356709974</b> — Địa chỉ: <b>Số nhà 779, xóm 4, Hải Hưng, Ninh Bình</b></div>
+      <div id="topcontent-right">
+        <div class="list-cate"><a href="login.html">Đăng nhập</a></div>
+        <div class="list-cate"><a href="signup.html">Đăng ký</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANNER -->
+  <div id="banner">
+    <div id="banner-content">
+      <div id="logo"><a href="index.html"><img src="logo.png" alt="Logo Đồ Gia Dụng Gia Đình"></a></div>
+      <div id="deliver"><img src="ship.png" alt="Miễn phí vận chuyển"><div><b>Miễn phí vận chuyển</b><p>Bán kính 5km</p></div></div>
+      <div id="support"><img src="247.jpg" alt="Hỗ trợ 24/7"><div><b>Hỗ trợ 24/7</b><p>Hotline: 0356709974</p></div></div>
+      <div id="time"><img src="time.png" alt="Thời gian làm việc"><div><b>Thời gian làm việc</b><p>24/24 Thứ 2 – Chủ nhật</p></div></div>
+      <div id="cart"><a href="cart.html">🛒 Giỏ hàng (0)</a></div>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-section">
+    <div class="search-box">
+      <select class="search-category" aria-label="Chọn danh mục">
+        <option value="Tất cả">Tất cả danh mục</option>
+        <option value="Gas & phụ kiện">Gas &amp; phụ kiện</option>
+        <option value="Thiết bị bếp" selected>Thiết bị bếp</option>
+        <option value="Thiết bị nước">Thiết bị nước</option>
+        <option value="Điện lạnh">Điện lạnh</option>
+        <option value="Thiết bị điện tử">Thiết bị điện tử</option>
+        <option value="Thiết bị làm sạch">Thiết bị làm sạch</option>
+        <option value="Thiết bị điện">Thiết bị điện</option>
+        <option value="Gia dụng khác">Gia dụng khác</option>
+      </select>
+      <input type="text" class="search-input" placeholder="Tìm bếp gas, bếp từ, nồi cơm...">
+      <button class="search-btn" aria-label="Tìm kiếm"><i class="fa fa-search"></i></button>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div id="menu">
+    <ul>
+      <li><a href="index.html">Trang chủ</a></li>
+      <li><a href="about.html">Giới thiệu</a></li>
+      <li class="dropdown">
+        <a href="#">Sản phẩm ▼</a>
+        <ul class="submenu">
+          <li><a href="gas.html">Gas &amp; phụ kiện</a></li>
+          <li><a href="bep.html">Thiết bị bếp</a></li>
+          <li><a href="nuoc.html">Thiết bị nước</a></li>
+          <li><a href="dien-lanh.html">Điện lạnh</a></li>
+          <li><a href="dien-tu.html">Thiết bị điện tử</a></li>
+          <li><a href="lam-sach.html">Thiết bị làm sạch</a></li>
+          <li><a href="dien.html">Thiết bị điện</a></li>
+          <li><a href="khac.html">Gia dụng khác</a></li>
+        </ul>
+      </li>
+      <li><a href="news.html">Tin tức</a></li>
+      <li><a href="promotions.html">Khuyến mại</a></li>
+      <li><a href="contact.html">Liên hệ</a></li>
+    </ul>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="index.html">Trang chủ</a> › <span>Thiết Bị Bếp</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="cate-hero">
+    <div class="cate-hero-icon">🍳</div>
+    <div>
+      <h1>Thiết Bị Bếp</h1>
+      <p>Bếp gas, bếp từ, nồi cơm điện, lò nướng và các thiết bị bếp hiện đại</p>
+      <div class="cate-hero-bar"></div>
+    </div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <span>Lọc:</span>
+    <button class="filter-btn active" data-filter="all">Tất cả</button>
+    <button class="filter-btn" data-filter="bep-gas">Bếp gas</button>
+    <button class="filter-btn" data-filter="bep-tu">Bếp từ</button>
+    <button class="filter-btn" data-filter="noi">Nồi &amp; Máy xay</button>
+    <button class="filter-btn" data-filter="lo">Lò nướng</button>
+    <select class="sort-select" aria-label="Sắp xếp sản phẩm">
+      <option value="default">Sắp xếp mặc định</option>
+      <option value="price-asc">Giá tăng dần</option>
+      <option value="price-desc">Giá giảm dần</option>
+      <option value="name-asc">Tên A–Z</option>
+    </select>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="product-section">
+    <p class="product-count"></p>
+    <div class="product-grid">
+      <div class="product-card" data-tag="bep-gas" data-price="890000">
+        <span class="badge-hot">HOT</span>
+        <div>
+          <img src="bepgas.jpg" alt="Bếp gas cao cấp đôi" onerror="this.src='giadung.png'">
+          <p class="brand">Rinnai</p>
+          <h3>Bếp gas cao cấp đôi</h3>
+          <div class="stars">★★★★★</div>
+          <p class="price">890.000đ</p>
+          <p class="old-price">1.050.000đ</p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="bep-gas" data-price="350000">
+        <span class="badge-new">MỚI</span>
+        <div>
+          <img src="bepgasmini.jpg" alt="Bếp gas mini du lịch" onerror="this.src='giadung.png'">
+          <p class="brand">Campingaz</p>
+          <h3>Bếp gas mini du lịch</h3>
+          <div class="stars">★★★★☆</div>
+          <p class="price">350.000đ</p>
+          <p class="old-price"></p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="bep-tu" data-price="2450000">
+        <span class="badge-sale">SALE</span>
+        <div>
+          <img src="beptu.jpg" alt="Bếp từ đôi inverter" onerror="this.src='giadung.png'">
+          <p class="brand">Sunhouse</p>
+          <h3>Bếp từ đôi inverter</h3>
+          <div class="stars">★★★★★</div>
+          <p class="price">2.450.000đ</p>
+          <p class="old-price">2.800.000đ</p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="bep-tu" data-price="980000">
+        <div>
+          <img src="bepdien.jpg" alt="Bếp điện từ đơn" onerror="this.src='giadung.png'">
+          <p class="brand">Kangaroo</p>
+          <h3>Bếp điện từ đơn</h3>
+          <div class="stars">★★★★☆</div>
+          <p class="price">980.000đ</p>
+          <p class="old-price"></p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="noi" data-price="1200000">
+        <span class="badge-hot">HOT</span>
+        <div>
+          <img src="noicomdien.jpg" alt="Nồi cơm điện 1.8L" onerror="this.src='giadung.png'">
+          <p class="brand">Panasonic</p>
+          <h3>Nồi cơm điện 1.8L</h3>
+          <div class="stars">★★★★★</div>
+          <p class="price">1.200.000đ</p>
+          <p class="old-price">1.400.000đ</p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="lo" data-price="1550000">
+        <span class="badge-new">MỚI</span>
+        <div>
+          <img src="lonuongmini.jpg" alt="Lò nướng mini 10L" onerror="this.src='giadung.png'">
+          <p class="brand">Mishio</p>
+          <h3>Lò nướng mini 10L</h3>
+          <div class="stars">★★★★☆</div>
+          <p class="price">1.550.000đ</p>
+          <p class="old-price"></p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="noi" data-price="850000">
+        <span class="badge-sale">SALE</span>
+        <div>
+          <img src="mayxaychao.jpg" alt="Máy xay sinh tố" onerror="this.src='giadung.png'">
+          <p class="brand">Philips</p>
+          <h3>Máy xay sinh tố</h3>
+          <div class="stars">★★★★☆</div>
+          <p class="price">850.000đ</p>
+          <p class="old-price">1.000.000đ</p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-tag="noi" data-price="1800000">
+        <div>
+          <img src="giadung.png" alt="Nồi áp suất điện 5L" onerror="this.src='giadung.png'">
+          <p class="brand">Bluestone</p>
+          <h3>Nồi áp suất điện 5L</h3>
+          <div class="stars">★★★★★</div>
+          <p class="price">1.800.000đ</p>
+          <p class="old-price"></p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">🛒 Thêm vào giỏ</button>
+          <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo">Zalo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state">
+      <div class="icon">🔍</div>
+      <p>Không tìm thấy sản phẩm phù hợp</p>
+    </div>
+  </div>
+
+  <!-- SCROLL TOP -->
+  <button id="scroll-top" aria-label="Lên đầu">↑</button>
+
+  <!-- FOOTER -->
+  <div id="footer">
+    <div id="footer-content">
+      <div class="footer-col">
+        <b>LIÊN HỆ</b>
+        <p>Số nhà 779, xóm 4, xã Hải Hưng, tỉnh Ninh Bình<br>
+        Hotline: 0356709974<br>Thứ 2 – Thứ 7: 8:00 – 17:00<br>
+        Email: duymanh10112007@gmail.com</p>
+      </div>
+      <div class="footer-col">
+        <b>DANH MỤC</b>
+        <ul>
+          <li><a href="gas.html">Gas &amp; phụ kiện</a></li>
+          <li><a href="bep.html">Thiết bị bếp</a></li>
+          <li><a href="nuoc.html">Thiết bị nước</a></li>
+          <li><a href="dien-lanh.html">Điện lạnh</a></li>
+          <li><a href="dien-tu.html">Thiết bị điện tử</a></li>
+          <li><a href="lam-sach.html">Thiết bị làm sạch</a></li>
+          <li><a href="dien.html">Thiết bị điện</a></li>
+          <li><a href="khac.html">Gia dụng khác</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <b>HỖ TRỢ KHÁCH HÀNG</b>
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="about.html">Giới thiệu</a></li>
+          <li><a href="news.html">Tin tức</a></li>
+          <li><a href="promotions.html">Khuyến mại</a></li>
+          <li><a href="contact.html">Liên hệ &amp; Chỉ đường</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <b>KẾT NỐI VỚI CỬA HÀNG</b>
+        <ul>
+          <li><a href="https://www.facebook.com/share/1Qc2URMJtp/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://zalo.me/0356709974" target="_blank" rel="noopener">Zalo (0356709974)</a></li>
+          <li><a href="https://www.youtube.com/@duymanh10112007" target="_blank" rel="noopener">Youtube</a></li>
+          <li><a href="mailto:duymanh10112007@gmail.com">Email</a></li>
+          <li><a href="https://www.tiktok.com/@duymanh_1011" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Đồ Gia Dụng Gia Đình — Số nhà 779, xóm 4, Hải Hưng, Ninh Bình
+    </div>
+  </div>
+
+  <script src="category.js"></script>
+</body>
+</html>

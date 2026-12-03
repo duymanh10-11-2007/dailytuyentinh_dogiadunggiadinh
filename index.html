@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đồ Gia Dụng &amp; Gas Gia Đình — Số nhà 779, xóm 4, Hải Hưng, Ninh Bình. Chuyên cung cấp Gas chính hãng và đồ gia dụng thiết yếu cho mọi gia đình.">
+  <title>Đồ Gia Dụng &amp; Gas Gia Đình — Hải Hưng, Ninh Bình</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div id="top">
+    <div class="container top-inner">
+      <div class="top-info">
+        <span><i class="fa-solid fa-location-dot"></i> Số nhà 779, xóm 4, xã Hải Hưng, tỉnh Ninh Bình</span>
+        <span class="top-sep">|</span>
+        <span><i class="fa-regular fa-clock"></i> <span id="store-hours-top">06:30 – 21:00 hàng ngày (Giao Gas 24/7)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER / BANNER -->
+  <header id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-wrap">
+        <img src="logo.png" alt="Logo Đồ Gia Dụng Gia Đình" class="brand-logo" onerror="this.src='giadung.png'">
+        <div class="brand-text">
+          <strong id="store-name-header">Đồ Gia Dụng &amp; Gas Gia Đình</strong>
+          <span>Xóm 4, Hải Hưng, Ninh Bình</span>
+        </div>
+      </a>
+
+      <div class="header-badges">
+        <div class="h-badge">
+          <img src="ship.png" alt="Giao miễn phí" onerror="this.style.display='none'">
+          <div>
+            <b>Miễn phí giao hàng</b>
+            <p>Bán kính 5km quanh Hải Hưng</p>
+          </div>
+        </div>
+        <div class="h-badge">
+          <img src="247.jpg" alt="Đổi Gas siêu tốc" onerror="this.style.display='none'">
+          <div>
+            <b>Đổi Gas siêu tốc</b>
+            <p>Giao &amp; kiểm tra an toàn tận bếp</p>
+          </div>
+        </div>
+        <div class="h-badge">
+          <img src="time.png" alt="Bảo hành tại nhà" onerror="this.style.display='none'">
+          <div>
+            <b>Hàng chuẩn chính hãng</b>
+            <p>Bảo hành uy tín tại cửa hàng</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-cta">
+        <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-header-zalo">
+          <i class="fa-solid fa-comment-dots"></i> Nhắn Zalo
+        </a>
+        <a href="tel:0356709974" class="btn-header-call">
+          <i class="fa-solid fa-phone"></i> 0356.709.974
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY SEARCH & CATEGORY CHIPS -->
+  <div class="sticky-nav-bar" id="sticky-nav">
+    <div class="container">
+      <div class="search-row">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" class="search-input" placeholder="Tìm sản phẩm nhà đang bán (bếp gas, nồi cơm, bình gas...)">
+          <button type="button" id="search-clear" class="search-clear" aria-label="Xóa tìm kiếm" style="display:none;">×</button>
+        </div>
+        <nav class="desktop-links">
+          <a href="#top" class="active">Trang chủ</a>
+          <a href="#catalog-root">Sản phẩm</a>
+          <a href="#store-location">Địa chỉ &amp; Bản đồ</a>
+        </nav>
+      </div>
+
+      <!-- Thanh chọn nhanh ô danh mục có nút trượt trái/phải -->
+      <div class="chips-wrapper">
+        <button type="button" id="chips-prev" class="chips-arrow hidden" aria-label="Trượt sang trái">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="category-chips" id="category-chips" aria-label="Danh mục sản phẩm">
+          <!-- JS tự động đổ các ô danh mục -->
+        </div>
+        <button type="button" id="chips-next" class="chips-arrow hidden" aria-label="Trượt sang phải">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO / BANNER GIỚI THIỆU CỬA HÀNG -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="hero-tag">🏠 Cửa hàng gia đình uy tín tại Hải Hưng</div>
+          <h1 id="hero-slogan">"Chất lượng cho từng căn bếp – Tin dùng cho mọi gia đình"</h1>
+          <p id="hero-sub">Chuyên cung cấp Gas chính hãng &amp; Đồ gia dụng thiết yếu tại Hải Hưng. Giao tận nhà miễn phí bán kính 5km, bảo hành uy tín.</p>
+
+          <div class="hero-perks">
+            <span><i class="fa-solid fa-circle-check"></i> Cân đủ ký, kiểm tra an toàn</span>
+            <span><i class="fa-solid fa-circle-check"></i> Giao &amp; lắp đặt tận bếp</span>
+            <span><i class="fa-solid fa-circle-check"></i> Giá niêm yết rõ ràng</span>
+          </div>
+
+          <div class="hero-buttons">
+            <a href="#catalog-root" class="btn-primary-gold">
+              <i class="fa-solid fa-basket-shopping"></i> Xem sản phẩm đang bán ↓
+            </a>
+            <a href="#store-location" class="btn-outline-white">
+              <i class="fa-solid fa-location-dot"></i> Xem địa chỉ cửa hàng
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-slider" id="slideshow">
+          <img src="mayxaychao.jpg" alt="Sản phẩm gia dụng tại cửa hàng" onerror="this.src='giadung.png'">
+          <div class="slider-caption">Sản phẩm thiết yếu phục vụ mọi gia đình</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHU VỰC TRƯNG BÀY CÁC Ô DANH MỤC & SẢN PHẨM -->
+  <main id="catalog-root" class="container catalog-container"></main>
+
+  <!-- TRẠNG THÁI KHÔNG TÌM THẤY -->
+  <div id="empty-search" class="container empty-box" style="display:none;">
+    <div class="empty-icon">🔍</div>
+    <h3>Không tìm thấy sản phẩm khớp với từ khóa</h3>
+    <p>Bạn có thể gọi hoặc nhắn Zalo trực tiếp cho cửa hàng để hỏi mặt hàng mình đang cần nhé!</p>
+    <div class="empty-actions">
+      <button type="button" id="reset-filter-btn" class="btn-navy">Xem tất cả sản phẩm</button>
+      <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo-solid">Nhắn Zalo hỏi cửa hàng</a>
+    </div>
+  </div>
+
+  <!-- ĐỊA CHỈ & BẢN ĐỒ CỬA HÀNG -->
+  <section id="store-location" class="location-section">
+    <div class="container">
+      <div class="location-card">
+        <div class="location-info">
+          <span class="loc-badge">📍 Ghé thăm trực tiếp</span>
+          <h2>Cửa Hàng Đồ Gia Dụng &amp; Gas Gia Đình</h2>
+          <p class="loc-desc">Bà con ở Hải Hưng và các xã lân cận có thể qua trực tiếp nhà để xem hàng thực tế, thử sản phẩm hoặc gọi điện để nhà mình mang tới tận nơi.</p>
+          <ul class="loc-list">
+            <li><i class="fa-solid fa-house"></i> <b>Địa chỉ:</b> <span id="store-address-loc">Số nhà 779, xóm 4, xã Hải Hưng, tỉnh Ninh Bình</span></li>
+            <li><i class="fa-solid fa-phone"></i> <b>Điện thoại / Zalo:</b> <a href="tel:0356709974">0356.709.974</a></li>
+            <li><i class="fa-solid fa-clock"></i> <b>Giờ mở cửa:</b> <span id="store-hours-loc">06:30 – 21:00 hàng ngày (Giao Gas 24/7)</span></li>
+            <li><i class="fa-solid fa-truck-fast"></i> <b>Giao hàng:</b> Miễn phí vận chuyển &amp; lắp đặt trong bán kính 5km</li>
+          </ul>
+          <div class="loc-btns">
+            <a href="tel:0356709974" class="btn-navy"><i class="fa-solid fa-phone"></i> Gọi điện ngay</a>
+            <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="btn-zalo-solid"><i class="fa-solid fa-comment-dots"></i> Nhắn Zalo</a>
+          </div>
+        </div>
+        <div class="location-map">
+          <iframe
+            title="Bản đồ vị trí cửa hàng tại Hải Hưng, Ninh Bình"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.497751068915!2d106.32274921068536!3d20.19662708117423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31360f6af3f54d93%3A0xb3856c8376765704!2zxJDhuqFpIEzDvSBUdXnhur9uIFTDrG5o!5e0!3m2!1svi!2s!4v1796330101748!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>ĐỒ GIA DỤNG &amp; GAS GIA ĐÌNH</h3>
+        <p>Cửa hàng gia đình chuyên cung cấp bình gas chính hãng, bếp gas, nồi cơm điện, thiết bị điện nước phục vụ bà con tại Hải Hưng và khu vực lân cận.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>DANH MỤC SẢN PHẨM</h3>
+        <ul id="footer-categories"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>THÔNG TIN LIÊN HỆ</h3>
+        <p>
+          Địa chỉ: Số nhà 779, xóm 4, Hải Hưng, Ninh Bình<br>
+          Hotline / Zalo: 0356.709.974<br>
+          Email: duymanh10112007@gmail.com
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>KẾT NỐI VỚI CỬA HÀNG</h3>
+        <ul>
+          <li><a href="https://zalo.me/0356709974" target="_blank" rel="noopener">Zalo: 0356.709.974</a></li>
+          <li><a href="https://www.facebook.com/share/1Qc2URMJtp/" target="_blank" rel="noopener">Facebook cửa hàng</a></li>
+          <li><a href="https://www.youtube.com/@duymanh10112007" target="_blank" rel="noopener">Kênh YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@duymanh_1011" target="_blank" rel="noopener">Kênh TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Đồ Gia Dụng &amp; Gas Gia Đình — Số nhà 779, xóm 4, Hải Hưng, Ninh Bình
+    </div>
+  </footer>
+
+  <!-- CỬA SỔ XEM CHI TIẾT SẢN PHẨM -->
+  <div id="product-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Đóng">×</button>
+      <div class="modal-content">
+        <div class="modal-img-wrap">
+          <img id="modal-img" src="giadung.png" alt="Ảnh sản phẩm" onerror="this.src='giadung.png'">
+        </div>
+        <div class="modal-details">
+          <div class="modal-badges">
+            <span id="modal-brand" class="m-brand">Thương hiệu</span>
+            <span id="modal-status" class="m-status">● Sẵn hàng</span>
+          </div>
+          <h2 id="modal-title">Tên sản phẩm</h2>
+          <div id="modal-price" class="modal-price">0đ</div>
+          <div class="modal-warranty">
+            <i class="fa-solid fa-shield-halved"></i> <span id="modal-warranty-text">Bảo hành chính hãng</span>
+          </div>
+          <p id="modal-desc" class="modal-desc">Mô tả chi tiết sản phẩm...</p>
+          <div class="modal-store-note">
+            📍 Xem hàng trực tiếp tại <b>Số nhà 779, xóm 4, Hải Hưng</b> hoặc gọi giao tận nhà miễn phí bán kính 5km.
+          </div>
+          <div class="modal-actions">
+            <a href="tel:0356709974" class="btn-modal-call"><i class="fa-solid fa-phone-volume"></i> Gọi hỏi hàng</a>
+            <button type="button" id="modal-zalo-btn" class="btn-modal-zalo"><i class="fa-solid fa-comment-dots"></i> Nhắn Zalo hỏi món này</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NÚT NỔI GÓC MÀN HÌNH (CHỈ HIỆN KHI CUỘN XUỐNG TRÊN MÁY TÍNH/TABLET) -->
+  <div class="floating-contacts" id="floating-contacts">
+    <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="float-btn float-zalo" title="Nhắn Zalo 0356.709.974">
+      <span>Zalo</span>
+    </a>
+    <a href="tel:0356709974" class="float-btn float-call" title="Gọi ngay 0356.709.974">
+      <i class="fa-solid fa-phone"></i>
+    </a>
+  </div>
+
+  <!-- THANH CÔNG CỤ NHANH DƯỚI ĐÁY ĐIỆN THOẠI -->
+  <nav class="mobile-bottom-bar" aria-label="Thanh điều hướng điện thoại">
+    <a href="#top" class="mb-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Trang chủ</span>
+    </a>
+    <button type="button" id="mb-focus-search" class="mb-item">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Tìm hàng</span>
+    </button>
+    <a href="tel:0356709974" class="mb-item mb-call">
+      <i class="fa-solid fa-phone-volume"></i>
+      <span>Gọi điện</span>
+    </a>
+    <a href="https://zalo.me/0356709974" target="_blank" rel="noopener" class="mb-item mb-zalo">
+      <i class="fa-solid fa-comment-dots"></i>
+      <span>Nhắn Zalo</span>
+    </a>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="index.js"></script>
+  <script>
+    /* Chỉ hiện nút nổi góc phải khi người dùng cuộn qua phần header */
+    window.addEventListener('scroll', function () {
+      const box = document.getElementById('floating-contacts');
+      if (!box) return;
+      box.classList.toggle('visible', window.scrollY > 220);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Điều Khiển Cửa Hàng — Đồ Gia Dụng Gia Đình</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --navy: #0a2342;
+      --navy-light: #163966;
+      --gold: #c99e44;
+      --gold-light: #f7efd8;
+      --bg: #f3f5f9;
+      --white: #ffffff;
+      --border: #dfe3ec;
+      --text: #1b1a18;
+      --muted: #66635c;
+      --green: #168043;
+      --red: #c93b2b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Be Vietnam Pro', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* LOGIN GATE */
+    #pin-gate {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, var(--navy), #061830);
+      z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .pin-card {
+      background: var(--white);
+      width: 100%; max-width: 380px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+    .pin-card img { width: 64px; height: 64px; border-radius: 14px; margin: 0 auto 12px; }
+    .pin-card h1 { font-size: 20px; color: var(--navy); margin-bottom: 6px; }
+    .pin-card p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .pin-input {
+      width: 100%; height: 48px;
+      border: 2px solid var(--border); border-radius: 12px;
+      text-align: center; font-size: 20px; font-weight: 800;
+      letter-spacing: 6px; margin-bottom: 12px; outline: none;
+    }
+    .pin-input:focus { border-color: var(--navy); }
+    .pin-btn {
+      width: 100%; height: 48px;
+      background: var(--navy); color: #fff;
+      border: none; border-radius: 12px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .pin-hint { font-size: 12px; color: var(--muted); margin-top: 12px; }
+    .pin-back { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--navy); font-weight: 600; text-decoration: none; }
+
+    /* TOP HEADER */
+    .admin-header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: #fff;
+      padding: 16px 0;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 16px rgba(0,0,0,.15);
+    }
+    .container {
+      width: 100%; max-width: 1180px;
+      margin: 0 auto; padding: 0 16px;
+    }
+    .header-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .header-title h1 { font-size: 18px; font-weight: 800; }
+    .header-title p { font-size: 12px; color: #cbd8e8; }
+    .header-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      height: 40px; padding: 0 14px;
+      border-radius: 10px; border: none;
+      font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; transition: .2s;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-white { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.25); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: #fdecea; color: var(--red); border: 1px solid #f5c6c2; }
+    .btn-red:hover { background: var(--red); color: #fff; }
+    .btn-light { background: #eef1f6; color: var(--navy); }
+
+    /* TABS */
+    .tabs {
+      display: flex; gap: 8px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 14px; font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* CARDS & FORMS */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.04);
+    }
+    .card-title {
+      font-size: 16px; font-weight: 800; color: var(--navy);
+      margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .form-control {
+      height: 42px; padding: 0 12px;
+      border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14px; background: #fafbfd; outline: none;
+    }
+    .form-control:focus { border-color: var(--navy); background: #fff; }
+    textarea.form-control { height: 80px; padding: 10px 12px; resize: vertical; }
+
+    .img-upload-row {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .img-preview {
+      width: 68px; height: 68px;
+      border-radius: 12px; border: 1px solid var(--border);
+      object-fit: contain; background: #faf9f6; flex-shrink: 0;
+    }
+    .file-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold-light); color: var(--navy);
+      padding: 10px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      border: 1px dashed var(--gold);
+    }
+
+    /* CATEGORY BOX LIST */
+    .cate-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      background: #fcfcfd;
+    }
+    .cate-item-info { display: flex; align-items: center; gap: 12px; }
+    .cate-item-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--navy); color: #fff;
+      font-size: 22px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cate-item-actions { display: flex; gap: 8px; }
+
+    /* PRODUCT LIST IN ADMIN */
+    .filter-row {
+      display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .admin-product-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .ap-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex; gap: 12px; align-items: center;
+      background: #fff;
+    }
+    .ap-card img {
+      width: 72px; height: 72px;
+      object-fit: contain; border-radius: 10px;
+      background: #faf9f6; border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .ap-info { flex: 1; min-width: 0; }
+    .ap-cate-tag {
+      font-size: 11px; font-weight: 700; color: var(--navy);
+      background: var(--gold-light); padding: 2px 8px; border-radius: 6px;
+      display: inline-block; margin-bottom: 4px;
+    }
+    .ap-name {
+      font-size: 14px; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ap-price { font-size: 14px; font-weight: 800; color: #b8841e; margin: 3px 0 8px; }
+    .ap-btns { display: flex; gap: 6px; }
+    .ap-btns .btn { height: 32px; padding: 0 10px; font-size: 12px; }
+
+    .sync-banner {
+      background: #eef6ff;
+      border: 1px solid #c5dfff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #133b6b;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .admin-product-list { grid-template-columns: 1fr; }
+      .header-title h1 { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH KHÓA MÃ PIN -->
+  <div id="pin-gate">
+    <div class="pin-card">
+      <img src="logo.png" alt="Logo" onerror="this.src='giadung.png'">
+      <h1>Bảng Điều Khiển Chủ Shop</h1>
+      <p>Nhập mã PIN quản lý để thêm, sửa, xóa sản phẩm và các ô danh mục trên trang web.</p>
+      <input type="password" id="pin-input" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••">
+      <button type="button" id="pin-submit" class="pin-btn">Mở bảng điều khiển</button>
+      <div class="pin-hint">Mã PIN mặc định ban đầu: <b>1234</b> (Có thể đổi bên trong)</div>
+      <a href="index.html" class="pin-back">← Quay lại trang chủ cửa hàng</a>
+    </div>
+  </div>
+
+  <!-- HEADER QUẢN LÝ -->
+  <header class="admin-header">
+    <div class="container header-row">
+      <div class="header-title">
+        <h1>⚙️ Bảng Điều Khiển Cửa Hàng</h1>
+        <p>Tự do thêm/xóa ô danh mục &amp; cập nhật sản phẩm mới về</p>
+      </div>
+      <div class="header-btns">
+        <a href="index.html" target="_blank" class="btn btn-white"><i class="fa-regular fa-eye"></i> Xem trang chủ</a>
+        <button type="button" id="export-data-btn" class="btn btn-gold"><i class="fa-solid fa-download"></i> Tải file data.js mới</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TABS CHUYỂN MỤC -->
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-products">📦 Quản lý Sản phẩm (<span id="count-prod">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="tab-categories">🗂️ Thêm / Xóa Ô Danh Mục (<span id="count-cate">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="tab-settings">🏠 Thông tin shop &amp; Đổi PIN</button>
+    </div>
+
+    <div class="sync-banner">
+      <div>
+        <b>💡 Mẹo sử dụng:</b> Mọi thay đổi được lưu tự động ngay trên máy này. Nếu bạn đưa web lên mạng cho khách xem từ xa, hãy bấm <b>"Tải file data.js mới"</b> rồi chép đè vào thư mục web.
+      </div>
+    </div>
+
+    <!-- ================= TAB 1: QUẢN LÝ SẢN PHẨM ================= -->
+    <section id="tab-products" class="panel active">
+      <div class="card" id="product-form-card">
+        <div class="card-title">
+          <span id="product-form-heading">➕ Thêm sản phẩm mới về</span>
+          <button type="button" id="cancel-edit-prod" class="btn btn-light" style="display:none;">Hủy sửa</button>
+        </div>
+
+        <form id="product-form">
+          <input type="hidden" id="edit-prod-id">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="prod-cate">Chọn ô danh mục hiển thị *</label>
+              <select id="prod-cate" class="form-control" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-name">Tên sản phẩm *</label>
+              <input type="text" id="prod-name" class="form-control" placeholder="VD: Nồi cơm điện Sharp 1.8L" required>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-price">Giá bán hiển thị *</label>
+              <input type="text" id="prod-price" class="form-control" placeholder="VD: 1.150.000đ hoặc Liên hệ" required>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-brand">Thương hiệu / Hãng</label>
+              <input type="text" id="prod-brand" class="form-control" placeholder="VD: Sunhouse, Rinnai, Panasonic...">
+            </div>
+
+            <div class="form-group">
+              <label for="prod-status">Tình trạng hàng</label>
+              <select id="prod-status" class="form-control">
+                <option value="in-stock">● Sẵn hàng tại cửa hàng</option>
+                <option value="out-of-stock">● Tạm hết hàng</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-warranty">Bảo hành / Ưu đãi đi kèm</label>
+              <input type="text" id="prod-warranty" class="form-control" placeholder="VD: Bảo hành 12 tháng, giao tận nhà">
+            </div>
+
+            <div class="form-group full">
+              <label>Ảnh sản phẩm (Chụp từ điện thoại hoặc nhập tên file ảnh)</label>
+              <div class="img-upload-row">
+                <img id="prod-img-preview" src="giadung.png" alt="Xem trước" class="img-preview">
+                <label class="file-label">
+                  <i class="fa-solid fa-camera"></i> Chọn / Chụp ảnh từ máy
+                  <input type="file" id="prod-img-file" accept="image/*" style="display:none;">
+                </label>
+                <input type="text" id="prod-img-url" class="form-control" style="flex:1; min-width:200px;" placeholder="Hoặc nhập tên file ảnh (VD: bepgas.jpg)" value="giadung.png">
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label for="prod-desc">Mô tả chi tiết sản phẩm (để khách bấm Xem chi tiết đọc)</label>
+              <textarea id="prod-desc" class="form-control" placeholder="Ghi công suất, dung tích, chất liệu, công dụng để bà con dễ chọn..."></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px;">
+            <button type="submit" id="save-prod-btn" class="btn btn-green"><i class="fa-solid fa-check"></i> Lưu sản phẩm lên web</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- DANH SÁCH SẢN PHẨM HIỆN CÓ -->
+      <div class="card">
+        <div class="card-title">
+          <span>📋 Danh sách sản phẩm đang trưng bày</span>
+        </div>
+
+        <div class="filter-row">
+          <select id="admin-filter-cate" class="form-control" style="max-width:240px;">
+            <option value="all">Tất cả ô danh mục</option>
+          </select>
+          <input type="text" id="admin-search-prod" class="form-control" style="flex:1; min-width:200px;" placeholder="Tìm nhanh sản phẩm để sửa hoặc xóa...">
+        </div>
+
+        <div id="admin-product-list" class="admin-product-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: QUẢN LÝ Ô DANH MỤC ================= -->
+    <section id="tab-categories" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span id="cate-form-heading">➕ Tạo thêm ô danh mục mới trên trang chủ</span>
+          <button type="button" id="cancel-edit-cate" class="btn btn-light" style="display:none;">Hủy sửa</button>
+        </div>
+
+        <form id="category-form">
+          <input type="hidden" id="edit-cate-id">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cate-icon">Biểu tượng (Emoji)</label>
+              <input type="text" id="cate-icon" class="form-control" value="🛒" placeholder="VD: 🔥 🍳 💧 ❄️ ⚡ 🧺">
+            </div>
+
+            <div class="form-group">
+              <label for="cate-name">Tên ô danh mục *</label>
+              <input type="text" id="cate-name" class="form-control" placeholder="VD: Quạt điện & Làm mát" required>
+            </div>
+
+            <div class="form-group full">
+              <label for="cate-desc">Mô tả ngắn dưới tiêu đề ô</label>
+              <input type="text" id="cate-desc" class="form-control" placeholder="VD: Quạt cây, quạt treo tường, quạt tích điện chính hãng giá tốt">
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-navy"><i class="fa-solid fa-plus"></i> Lưu ô danh mục</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🗂️ Các ô danh mục đang hiển thị trên trang chủ</span>
+        </div>
+        <div id="admin-category-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: CÀI ĐẶT CỬA HÀNG & MÃ PIN ================= -->
+    <section id="tab-settings" class="panel">
+      <div class="card">
+        <div class="card-title"><span>🏠 Chỉnh sửa thông tin cửa hàng trên trang chủ</span></div>
+        <form id="store-info-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="set-name">Tên cửa hàng</label>
+              <input type="text" id="set-name" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="set-phone">Số điện thoại / Zalo</label>
+              <input type="text" id="set-phone" class="form-control">
+            </div>
+            <div class="form-group full">
+              <label for="set-address">Địa chỉ cửa hàng</label>
+              <input type="text" id="set-address" class="form-control">
+            </div>
+            <div class="form-group full">
+              <label for="set-hours">Giờ mở cửa</label>
+              <input type="text" id="set-hours" class="form-control">
+            </div>
+            <div class="form-group full">
+              <label for="set-slogan">Câu khẩu hiệu chính (Banner)</label>
+              <input type="text" id="set-slogan" class="form-control">
+            </div>
+            <div class="form-group full">
+              <label for="set-subslogan">Lời giới thiệu ngắn dưới khẩu hiệu</label>
+              <textarea id="set-subslogan" class="form-control"></textarea>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-green"><i class="fa-solid fa-floppy-disk"></i> Lưu thông tin cửa hàng</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🔐 Bảo mật &amp; Sao lưu dữ liệu</span></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="new-pin">Đổi mã PIN đăng nhập quản lý</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="new-pin" class="form-control" placeholder="Nhập mã PIN mới (VD: 2026)">
+              <button type="button" id="save-pin-btn" class="btn btn-navy">Đổi PIN</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Khôi phục dữ liệu gốc ban đầu</label>
+            <button type="button" id="reset-default-btn" class="btn btn-red"><i class="fa-solid fa-rotate-left"></i> Đặt lại về dữ liệu gốc (data.js)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    const STORAGE_KEY = 'giadung_store_data_v1';
+    const PIN_KEY = 'giadung_admin_pin_v1';
+
+    function getAdminPin() {
+      return localStorage.getItem(PIN_KEY) || '1234';
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(window.DEFAULT_STORE_DATA));
+    }
+
+    let storeData = loadData();
+
+    function saveData(msg) {
+      storeData.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(storeData));
+      refreshAll();
+      if (msg) alert(msg);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ── 1. XỬ LÝ MÃ PIN ── */
+    const pinGate = document.getElementById('pin-gate');
+    const pinInput = document.getElementById('pin-input');
+    const pinSubmit = document.getElementById('pin-submit');
+
+    function checkPin() {
+      if (pinInput.value.trim() === getAdminPin()) {
+        pinGate.style.display = 'none';
+        sessionStorage.setItem('admin_unlocked', '1');
+      } else {
+        alert('❌ Sai mã PIN! Mã mặc định là 1234.');
+        pinInput.value = '';
+        pinInput.focus();
+      }
+    }
+
+    if (sessionStorage.getItem('admin_unlocked') === '1') {
+      pinGate.style.display = 'none';
+    }
+
+    pinSubmit.addEventListener('click', checkPin);
+    pinInput.addEventListener('keydown', e => { if (e.key === 'Enter') checkPin(); });
+
+    /* ── 2. CHUYỂN TAB ── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    /* ── 3. NÉN ẢNH CHỤP TỪ ĐIỆN THOẠI ── */
+    function compressImage(file, maxWidth, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const fileInput = document.getElementById('prod-img-file');
+    const imgUrlInput = document.getElementById('prod-img-url');
+    const imgPreview = document.getElementById('prod-img-preview');
+
+    fileInput.addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      compressImage(file, 500, 0.78, function (base64Url) {
+        imgUrlInput.value = base64Url;
+        imgPreview.src = base64Url;
+      });
+    });
+
+    imgUrlInput.addEventListener('input', function () {
+      imgPreview.src = this.value.trim() || 'giadung.png';
+    });
+
+    /* ── 4. RENDER DANH MỤC & SẢN PHẨM ── */
+    function refreshAll() {
+      document.getElementById('count-prod').textContent = storeData.products.length;
+      document.getElementById('count-cate').textContent = storeData.categories.length;
+
+      /* Đổ select danh mục */
+      const prodCateSel = document.getElementById('prod-cate');
+      const filterCateSel = document.getElementById('admin-filter-cate');
+      const currentFilter = filterCateSel.value;
+
+      prodCateSel.innerHTML = storeData.categories.map(c =>
+        `<option value="${escapeHtml(c.id)}">${escapeHtml(c.icon)} ${escapeHtml(c.name)}</option>`
+      ).join('');
+
+      filterCateSel.innerHTML = `<option value="all">Tất cả ô danh mục (${storeData.products.length})</option>` +
+        storeData.categories.map(c => {
+          const cnt = storeData.products.filter(p => p.categoryId === c.id).length;
+          return `<option value="${escapeHtml(c.id)}">${escapeHtml(c.icon)} ${escapeHtml(c.name)} (${cnt})</option>`;
+        }).join('');
+      filterCateSel.value = currentFilter || 'all';
+
+      renderCategoryList();
+      renderProductList();
+      fillStoreSettings();
+    }
+
+    function renderCategoryList() {
+      const box = document.getElementById('admin-category-list');
+      if (storeData.categories.length === 0) {
+        box.innerHTML = '<p style="color:#666; font-size:14px;">Chưa có ô danh mục nào. Hãy tạo ô mới ở trên!</p>';
+        return;
+      }
+
+      box.innerHTML = storeData.categories.map((c, index) => {
+        const count = storeData.products.filter(p => p.categoryId === c.id).length;
+        return `
+          <div class="cate-item">
+            <div class="cate-item-info">
+              <div class="cate-item-icon">${escapeHtml(c.icon || '📦')}</div>
+              <div>
+                <div style="font-weight:800; font-size:15px; color:var(--navy);">${escapeHtml(c.name)} <span style="font-size:12px; color:var(--muted);">(${count} sản phẩm)</span></div>
+                <div style="font-size:13px; color:var(--muted);">${escapeHtml(c.desc || '')}</div>
+              </div>
+            </div>
+            <div class="cate-item-actions">
+              <button type="button" class="btn btn-light" onclick="moveCategory(${index}, -1)" title="Đưa lên trên">↑</button>
+              <button type="button" class="btn btn-light" onclick="moveCategory(${index}, 1)" title="Đưa xuống dưới">↓</button>
+              <button type="button" class="btn btn-light" onclick="startEditCategory('${escapeHtml(c.id)}')"><i class="fa-solid fa-pen"></i> Sửa ô</button>
+              <button type="button" class="btn btn-red" onclick="deleteCategory('${escapeHtml(c.id)}')"><i class="fa-solid fa-trash"></i> Xóa ô</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProductList() {
+      const listEl = document.getElementById('admin-product-list');
+      const filterCate = document.getElementById('admin-filter-cate').value;
+      const kw = document.getElementById('admin-search-prod').value.trim().toLowerCase();
+
+      const cateMap = {};
+      storeData.categories.forEach(c => { cateMap[c.id] = `${c.icon} ${c.name}`; });
+
+      const filtered = storeData.products.filter(p => {
+        const passCate = filterCate === 'all' || p.categoryId === filterCate;
+        const passKw = !kw || (p.name || '').toLowerCase().includes(kw) || (p.brand || '').toLowerCase().includes(kw);
+        return passCate && passKw;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<p style="color:#666; font-size:14px;">Không có sản phẩm nào trong mục này.</p>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => `
+        <div class="ap-card">
+          <img src="${escapeHtml(p.img || 'giadung.png')}" alt="${escapeHtml(p.name)}" onerror="this.src='giadung.png'">
+          <div class="ap-info">
+            <span class="ap-cate-tag">${escapeHtml(cateMap[p.categoryId] || 'Chưa phân loại')}</span>
+            <div class="ap-name">${escapeHtml(p.name)}</div>
+            <div class="ap-price">${escapeHtml(p.price)} ${p.status === 'out-of-stock' ? '<span style="color:#c93b2b;font-size:12px;">(Tạm hết)</span>' : ''}</div>
+            <div class="ap-btns">
+              <button type="button" class="btn btn-light" onclick="startEditProduct('${escapeHtml(p.id)}')"><i class="fa-solid fa-pen"></i> Sửa</button>
+              <button type="button" class="btn btn-red" onclick="deleteProduct('${escapeHtml(p.id)}')"><i class="fa-solid fa-trash"></i> Xóa</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ── 5. THÊM / SỬA / XÓA SẢN PHẨM ── */
+    document.getElementById('product-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-prod-id').value;
+      const itemData = {
+        id: editId || ('p_' + Date.now()),
+        categoryId: document.getElementById('prod-cate').value,
+        name: document.getElementById('prod-name').value.trim(),
+        price: document.getElementById('prod-price').value.trim(),
+        brand: document.getElementById('prod-brand').value.trim() || 'Gia dụng gia đình',
+        status: document.getElementById('prod-status').value,
+        warranty: document.getElementById('prod-warranty').value.trim() || 'Bảo hành uy tín tại cửa hàng',
+        img: document.getElementById('prod-img-url').value.trim() || 'giadung.png',
+        desc: document.getElementById('prod-desc').value.trim()
+      };
+
+      if (editId) {
+        const idx = storeData.products.findIndex(p => p.id === editId);
+        if (idx > -1) storeData.products[idx] = itemData;
+        resetProductForm();
+        saveData('✅ Đã cập nhật thông tin sản phẩm!');
+      } else {
+        storeData.products.unshift(itemData);
+        resetProductForm();
+        saveData('✅ Đã thêm sản phẩm mới lên trang chủ!');
+      }
+    });
+
+    function startEditProduct(id) {
+      const p = storeData.products.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('edit-prod-id').value = p.id;
+      document.getElementById('prod-cate').value = p.categoryId;
+      document.getElementById('prod-name').value = p.name;
+      document.getElementById('prod-price').value = p.price;
+      document.getElementById('prod-brand').value = p.brand || '';
+      document.getElementById('prod-status').value = p.status || 'in-stock';
+      document.getElementById('prod-warranty').value = p.warranty || '';
+      document.getElementById('prod-img-url').value = p.img || 'giadung.png';
+      document.getElementById('prod-img-preview').src = p.img || 'giadung.png';
+      document.getElementById('prod-desc').value = p.desc || '';
+
+      document.getElementById('product-form-heading').textContent = '✏️ Đang sửa: ' + p.name;
+      document.getElementById('save-prod-btn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Lưu thay đổi';
+      document.getElementById('cancel-edit-prod').style.display = 'inline-flex';
+      document.getElementById('product-form-card').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetProductForm() {
+      document.getElementById('product-form').reset();
+      document.getElementById('edit-prod-id').value = '';
+      document.getElementById('prod-img-url').value = 'giadung.png';
+      document.getElementById('prod-img-preview').src = 'giadung.png';
+      document.getElementById('product-form-heading').textContent = '➕ Thêm sản phẩm mới về';
+      document.getElementById('save-prod-btn').innerHTML = '<i class="fa-solid fa-check"></i> Lưu sản phẩm lên web';
+      document.getElementById('cancel-edit-prod').style.display = 'none';
+    }
+
+    document.getElementById('cancel-edit-prod').addEventListener('click', resetProductForm);
+
+    function deleteProduct(id) {
+      const p = storeData.products.find(item => item.id === id);
+      if (!p) return;
+      if (confirm(`Bạn có chắc muốn xóa sản phẩm "${p.name}" khỏi trang web?`)) {
+        storeData.products = storeData.products.filter(item => item.id !== id);
+        saveData('🗑️ Đã xóa sản phẩm!');
+      }
+    }
+
+    document.getElementById('admin-filter-cate').addEventListener('change', renderProductList);
+    document.getElementById('admin-search-prod').addEventListener('input', renderProductList);
+
+    /* ── 6. THÊM / SỬA / XÓA / DI CHUYỂN Ô DANH MỤC ── */
+    document.getElementById('category-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-cate-id').value;
+      const cateObj = {
+        id: editId || ('cate_' + Date.now()),
+        icon: document.getElementById('cate-icon').value.trim() || '📦',
+        name: document.getElementById('cate-name').value.trim(),
+        desc: document.getElementById('cate-desc').value.trim()
+      };
+
+      if (editId) {
+        const idx = storeData.categories.findIndex(c => c.id === editId);
+        if (idx > -1) storeData.categories[idx] = cateObj;
+        resetCategoryForm();
+        saveData('✅ Đã cập nhật ô danh mục!');
+      } else {
+        storeData.categories.push(cateObj);
+        resetCategoryForm();
+        saveData('✅ Đã tạo ô danh mục mới trên trang chủ!');
+      }
+    });
+
+    function startEditCategory(id) {
+      const c = storeData.categories.find(item => item.id === id);
+      if (!c) return;
+      document.getElementById('edit-cate-id').value = c.id;
+      document.getElementById('cate-icon').value = c.icon || '📦';
+      document.getElementById('cate-name').value = c.name;
+      document.getElementById('cate-desc').value = c.desc || '';
+      document.getElementById('cate-form-heading').textContent = '✏️ Đang sửa ô: ' + c.name;
+      document.getElementById('cancel-edit-cate').style.display = 'inline-flex';
+    }
+
+    function resetCategoryForm() {
+      document.getElementById('category-form').reset();
+      document.getElementById('edit-cate-id').value = '';
+      document.getElementById('cate-icon').value = '🛒';
+      document.getElementById('cate-form-heading').textContent = '➕ Tạo thêm ô danh mục mới trên trang chủ';
+      document.getElementById('cancel-edit-cate').style.display = 'none';
+    }
+
+    document.getElementById('cancel-edit-cate').addEventListener('click', resetCategoryForm);
+
+    function deleteCategory(id) {
+      const c = storeData.categories.find(item => item.id === id);
+      if (!c) return;
+      const count = storeData.products.filter(p => p.categoryId === id).length;
+      const msg = count > 0
+        ? `Ô "${c.name}" đang có ${count} sản phẩm bên trong. Xóa ô này sẽ xóa luôn ${count} sản phẩm đó. Bạn chắc chắn chứ?`
+        : `Bạn muốn xóa ô danh mục "${c.name}" khỏi trang web?`;
+
+      if (confirm(msg)) {
+        storeData.categories = storeData.categories.filter(item => item.id !== id);
+        storeData.products = storeData.products.filter(p => p.categoryId !== id);
+        saveData('🗑️ Đã xóa ô danh mục!');
+      }
+    }
+
+    function moveCategory(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= storeData.categories.length) return;
+      const temp = storeData.categories[index];
+      storeData.categories[index] = storeData.categories[target];
+      storeData.categories[target] = temp;
+      saveData();
+    }
+
+    /* ── 7. CÀI ĐẶT THÔNG TIN SHOP & ĐỔI PIN ── */
+    function fillStoreSettings() {
+      const info = storeData.storeInfo || {};
+      document.getElementById('set-name').value = info.name || '';
+      document.getElementById('set-phone').value = info.phone || '';
+      document.getElementById('set-address').value = info.address || '';
+      document.getElementById('set-hours').value = info.hours || '';
+      document.getElementById('set-slogan').value = info.slogan || '';
+      document.getElementById('set-subslogan').value = info.subSlogan || '';
+    }
+
+    document.getElementById('store-info-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const phone = document.getElementById('set-phone').value.trim() || '0356709974';
+      storeData.storeInfo = {
+        ...storeData.storeInfo,
+        name: document.getElementById('set-name').value.trim(),
+        phone: phone,
+        zalo: 'https://zalo.me/' + phone.replace(/[^0-9]/g, ''),
+        address: document.getElementById('set-address').value.trim(),
+        hours: document.getElementById('set-hours').value.trim(),
+        slogan: document.getElementById('set-slogan').value.trim(),
+        subSlogan: document.getElementById('set-subslogan').value.trim()
+      };
+      saveData('✅ Đã cập nhật thông tin cửa hàng!');
+    });
+
+    document.getElementById('save-pin-btn').addEventListener('click', () => {
+      const val = document.getElementById('new-pin').value.trim();
+      if (val.length < 4) {
+        alert('Mã PIN nên có ít nhất 4 ký tự!');
+        return;
+      }
+      localStorage.setItem(PIN_KEY, val);
+      document.getElementById('new-pin').value = '';
+      alert('✅ Đã đổi mã PIN thành công!');
+    });
+
+    document.getElementById('reset-default-btn').addEventListener('click', () => {
+      if (confirm('Khôi phục toàn bộ danh mục & sản phẩm về mặc định ban đầu?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        storeData = JSON.parse(JSON.stringify(window.DEFAULT_STORE_DATA));
+        refreshAll();
+        alert('✅ Đã khôi phục dữ liệu gốc!');
+      }
+    });
+
+    /* ── 8. XUẤT FILE DATA.JS ĐỂ ĐỒNG BỘ ONLINE ── */
+    document.getElementById('export-data-btn').addEventListener('click', () => {
+      storeData.updatedAt = Date.now();
+      const fileContent =
+        '/* File dữ liệu xuất từ Bảng Điều Khiển Đồ Gia Dụng Gia Đình */\n' +
+        'window.DEFAULT_STORE_DATA = ' + JSON.stringify(storeData, null, 2) + ';\n';
+
+      const blob = new Blob([fileContent], { type: 'application/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.js';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    refreshAll();
+  </script>
+</body>
+</html>

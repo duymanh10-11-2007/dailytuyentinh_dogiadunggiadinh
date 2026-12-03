@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+  <div class="signup-container">
+    <div class="signup-box">
+      <h1>Đăng ký tài khoản</h1>
+      <h2>Thông tin cá nhân</h2>
+      <form>
+        <div class="form-group">
+          <label>Họ tên *</label>
+          <input type="text" name="fullname" placeholder="Nhập họ và tên" required>
+        </div>
+       <div class="form-group">
+  <label>Giới tính *</label>
+  <div class="radio-group">
+    <label class="radio-label">
+      <input type="radio" name="gender" value="Nam">
+      <span class="radio-custom"></span>
+      Nam
+    </label>
+    <label class="radio-label">
+      <input type="radio" name="gender" value="Nữ">
+      <span class="radio-custom"></span>
+      Nữ
+    </label>
+  </div>
+</div>
+        <div class="form-group">
+          <label>Ngày sinh *</label>
+          <input type="date" name="dob" required>
+        </div>
+        <div class="form-group", >
+          <label>Quê quán *</label>
+          <div class="que-quan-group"> 
+            <select name="hometown" required>
+              <option value="">Chọn tỉnh/thành phố</option>
+              <option value="Hưng Yên">Hưng Yên</option>
+              <option value="Hà Nội">Hà Nội</option>
+              <option value="Ninh Bình">Ninh Bình</option>
+            </select>
+            <input type="text" name="address" placeholder="Nhập số nhà, đường, thôn">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Ghi chú</label>
+          <textarea rows="4" placeholder="Nhập ghi chú nếu có"></textarea>
+        </div>
+
+        <h2>Thông tin tài khoản</h2>
+        <div class="form-group">
+          <label>Tên tài khoản *</label>
+          <input type="text" name="username" placeholder="Nhập tên tài khoản" required>
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu *</label>
+          <input type="password" name="password" placeholder="Nhập mật khẩu" required>
+        </div>
+        <div class="form-group">
+          <label>Nhập lại mật khẩu *</label>
+          <input type="password" name="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" name="email" placeholder="Nhập email" required>
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại *</label>
+          <input type="tel" name="tel" placeholder="Nhập số điện thoại" required>
+        </div>
+        <button type="submit">ĐĂNG KÝ</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
