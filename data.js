@@ -1,6 +1,6 @@
 /* Tự động cập nhật từ Bảng điều khiển Admin */
 window.DEFAULT_STORE_DATA = {
-  "updatedAt": 1796515157756,
+  "updatedAt": 1796515185676,
   "storeInfo": {
     "name": "Đại Lý Tuyến Tình",
     "slogan": "Chất lượng cho từng căn bếp – Tin dùng cho mọi gia đình",
@@ -327,5 +327,5 @@ window.DEFAULT_STORE_DATA = {
       "desc": "Giúp sắp xếp nồi niêu, gia vị, lò vi sóng gọn gàng ngăn nắp, chịu lực tốt."
     }
   ],
-  "adminPin": "Duymanh2007#"
+  "adminPin": "Duymanh2007@"
 };
