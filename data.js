@@ -1,8 +1,8 @@
 /* File dữ liệu xuất từ Bảng Điều Khiển Đồ Gia Dụng Gia Đình */
 window.DEFAULT_STORE_DATA = {
-  "updatedAt": 1796356977738,
+  "updatedAt": 1796512613678,
   "storeInfo": {
-    "name": "Đồ Gia Dụng & Gas Gia Đình",
+    "name": "Đại Lý Tuyến Tình",
     "slogan": "Chất lượng cho từng căn bếp – Tin dùng cho mọi gia đình",
     "subSlogan": "Chuyên cung cấp Gas chính hãng & Đồ gia dụng thiết yếu tại Hải Hưng. Giao tận nhà miễn phí bán kính 5km, bảo hành uy tín.",
     "phone": "0356709974",
