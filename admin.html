@@ -289,7 +289,7 @@
 
     <div class="sync-banner">
       <div>
-        <b>💡 Mẹo sử dụng:</b> Mọi thay đổi được lưu tự động ngay trên máy này. Nếu bạn đưa web lên mạng cho khách xem từ xa, hãy bấm <b>"Tải file data.js mới"</b> rồi chép đè vào thư mục web.
+        <b>💡 Mẹo sử dụng:</b> Sau khi thêm/sửa sản phẩm hoặc đổi mã PIN bên dưới, hãy bấm nút xanh <b>"🚀 Đẩy thẳng lên Web"</b> ở khung phía trên để trang chủ tự cập nhật sau ~30 giây.
       </div>
     </div>
 
@@ -462,7 +462,7 @@
           <div class="form-group">
             <label for="new-pin">Đổi mã PIN đăng nhập quản lý</label>
             <div style="display:flex; gap:8px;">
-              <input type="text" id="new-pin" class="form-control" placeholder="Nhập mã PIN mới (VD: 2026)">
+              <input type="text" id="new-pin" class="form-control" maxlength="32" placeholder="Nhập mã PIN mới (VD: 2026)">
               <button type="button" id="save-pin-btn" class="btn btn-navy">Đổi PIN</button>
             </div>
           </div>
@@ -481,7 +481,9 @@
     const PIN_KEY = 'giadung_admin_pin_v1';
 
     function getAdminPin() {
-      return localStorage.getItem(PIN_KEY) || '1234';
+      return localStorage.getItem(PIN_KEY)
+        || (window.DEFAULT_STORE_DATA && window.DEFAULT_STORE_DATA.adminPin)
+        || '1234';
     }
 
     function loadData() {
@@ -519,7 +521,7 @@
         pinGate.style.display = 'none';
         sessionStorage.setItem('admin_unlocked', '1');
       } else {
-        alert('❌ Sai mã PIN! hãy thử lại.');
+        alert('❌ Sai mã PIN! Hãy thử lại.');
         pinInput.value = '';
         pinInput.focus();
       }
@@ -588,7 +590,6 @@
       document.getElementById('count-prod').textContent = storeData.products.length;
       document.getElementById('count-cate').textContent = storeData.categories.length;
 
-      /* Đổ select danh mục */
       const prodCateSel = document.getElementById('prod-cate');
       const filterCateSel = document.getElementById('admin-filter-cate');
       const currentFilter = filterCateSel.value;
@@ -693,11 +694,11 @@
         const idx = storeData.products.findIndex(p => p.id === editId);
         if (idx > -1) storeData.products[idx] = itemData;
         resetProductForm();
-        saveData('✅ Đã cập nhật thông tin sản phẩm!');
+        saveData('✅ Đã lưu thay đổi! Hãy bấm "🚀 Đẩy thẳng lên Web" ở phía trên để cập nhật lên trang chủ.');
       } else {
         storeData.products.unshift(itemData);
         resetProductForm();
-        saveData('✅ Đã thêm sản phẩm mới lên trang chủ!');
+        saveData('✅ Đã thêm sản phẩm! Hãy bấm "🚀 Đẩy thẳng lên Web" ở phía trên để cập nhật lên trang chủ.');
       }
     });
 
@@ -739,7 +740,7 @@
       if (!p) return;
       if (confirm(`Bạn có chắc muốn xóa sản phẩm "${p.name}" khỏi trang web?`)) {
         storeData.products = storeData.products.filter(item => item.id !== id);
-        saveData('🗑️ Đã xóa sản phẩm!');
+        saveData('🗑️ Đã xóa sản phẩm! Nhớ bấm "🚀 Đẩy thẳng lên Web" để đồng bộ.');
       }
     }
 
@@ -761,11 +762,11 @@
         const idx = storeData.categories.findIndex(c => c.id === editId);
         if (idx > -1) storeData.categories[idx] = cateObj;
         resetCategoryForm();
-        saveData('✅ Đã cập nhật ô danh mục!');
+        saveData('✅ Đã cập nhật ô danh mục! Nhớ bấm "🚀 Đẩy thẳng lên Web" để đồng bộ.');
       } else {
         storeData.categories.push(cateObj);
         resetCategoryForm();
-        saveData('✅ Đã tạo ô danh mục mới trên trang chủ!');
+        saveData('✅ Đã tạo ô danh mục mới! Nhớ bấm "🚀 Đẩy thẳng lên Web" để đồng bộ.');
       }
     });
 
@@ -801,7 +802,7 @@
       if (confirm(msg)) {
         storeData.categories = storeData.categories.filter(item => item.id !== id);
         storeData.products = storeData.products.filter(p => p.categoryId !== id);
-        saveData('🗑️ Đã xóa ô danh mục!');
+        saveData('🗑️ Đã xóa ô danh mục! Nhớ bấm "🚀 Đẩy thẳng lên Web" để đồng bộ.');
       }
     }
 
@@ -838,7 +839,7 @@
         slogan: document.getElementById('set-slogan').value.trim(),
         subSlogan: document.getElementById('set-subslogan').value.trim()
       };
-      saveData('✅ Đã cập nhật thông tin cửa hàng!');
+      saveData('✅ Đã cập nhật thông tin cửa hàng! Nhớ bấm "🚀 Đẩy thẳng lên Web" để đồng bộ.');
     });
 
     document.getElementById('save-pin-btn').addEventListener('click', () => {
@@ -848,8 +849,9 @@
         return;
       }
       localStorage.setItem(PIN_KEY, val);
+      storeData.adminPin = val;
       document.getElementById('new-pin').value = '';
-      alert('✅ Đã đổi mã PIN thành công!');
+      saveData('✅ Đã đổi mã PIN thành công! Bấm "🚀 Đẩy thẳng lên Web" để đồng bộ PIN mới cho mọi thiết bị.');
     });
 
     document.getElementById('reset-default-btn').addEventListener('click', () => {
@@ -881,210 +883,225 @@
 
     refreshAll();
   </script>
+
+  <!-- ── 9. ĐỒNG BỘ TRỰC TIẾP LÊN GITHUB (CHỐNG LỖI CACHE SHA) ── -->
   <script>
-(function initGitHubAutoSync() {
-  const GH_CFG_KEY = 'giadung_github_sync_cfg_v1';
-  const DATA_KEY = 'giadung_store_data_v1';
+  (function initGitHubAutoSync() {
+    const GH_CFG_KEY = 'giadung_github_sync_cfg_v1';
+    const DATA_KEY = 'giadung_store_data_v1';
 
-  function getConfig() {
-    try {
-      return JSON.parse(localStorage.getItem(GH_CFG_KEY)) || {
-        owner: '',
-        repo: '',
-        branch: 'main',
-        token: ''
-      };
-    } catch (e) {
-      return { owner: '', repo: '', branch: 'main', token: '' };
+    function getConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(GH_CFG_KEY)) || {
+          owner: '',
+          repo: '',
+          branch: 'main',
+          token: ''
+        };
+      } catch (e) {
+        return { owner: '', repo: '', branch: 'main', token: '' };
+      }
     }
-  }
 
-  function saveConfig(cfg) {
-    localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
-  }
-
-  function utf8ToBase64(str) {
-    const bytes = new TextEncoder().encode(str);
-    let binary = '';
-    for (let i = 0; i < bytes.byteLength; i++) {
-      binary += String.fromCharCode(bytes[i]);
+    function saveConfig(cfg) {
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
     }
-    return btoa(binary);
-  }
 
-  function mountSyncBar() {
-    if (document.getElementById('gh-sync-panel')) return;
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
 
-    const cfg = getConfig();
-    const isConfigured = Boolean(cfg.owner && cfg.repo && cfg.token);
+    function mountSyncBar() {
+      if (document.getElementById('gh-sync-panel')) return;
 
-    const panel = document.createElement('div');
-    panel.id = 'gh-sync-panel';
-    panel.style.cssText = `
-      max-width: 1140px; margin: 14px auto; padding: 14px 18px;
-      background: #f0f7ff; border: 1.5px solid #b6d4fe; border-radius: 14px;
-      font-family: system-ui, -apple-system, sans-serif; color: #0a2342;
-      box-shadow: 0 4px 14px rgba(10, 35, 66, 0.06);
-    `;
+      const cfg = getConfig();
+      const isConfigured = Boolean(cfg.owner && cfg.repo && cfg.token);
 
-    panel.innerHTML = `
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-        <div>
-          <strong style="font-size:15px;">☁️ Đồng bộ trực tiếp lên trang chủ (Không cần tải file)</strong>
-          <div id="gh-sync-status" style="font-size:13px; color:#3b5998; margin-top:3px;">
-            ${isConfigured
-              ? `Đã kết nối kho: <b>${cfg.owner}/${cfg.repo}</b> (nhánh ${cfg.branch || 'main'})`
-              : 'Chưa cấu hình GitHub — bấm <b>Cài đặt kết nối</b> ở bên cạnh để nhập thông tin 1 lần.'}
+      const panel = document.createElement('div');
+      panel.id = 'gh-sync-panel';
+      panel.style.cssText = `
+        max-width: 1140px; margin: 14px auto; padding: 14px 18px;
+        background: #f0f7ff; border: 1.5px solid #b6d4fe; border-radius: 14px;
+        font-family: system-ui, -apple-system, sans-serif; color: #0a2342;
+        box-shadow: 0 4px 14px rgba(10, 35, 66, 0.06);
+      `;
+
+      panel.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <strong style="font-size:15px;">☁️ Đồng bộ trực tiếp lên trang chủ (Không cần tải file)</strong>
+            <div id="gh-sync-status" style="font-size:13px; color:#3b5998; margin-top:3px;">
+              ${isConfigured
+                ? `Đã kết nối kho: <b>${cfg.owner}/${cfg.repo}</b> (nhánh ${cfg.branch || 'main'})`
+                : 'Chưa cấu hình GitHub — bấm <b>Cài đặt kết nối</b> ở bên cạnh để nhập thông tin 1 lần.'}
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="gh-toggle-cfg-btn" style="padding:9px 14px; border-radius:10px; border:1px solid #8bb9fe; background:#fff; color:#0a2342; font-weight:600; font-size:13px; cursor:pointer;">
+              ⚙️ Cài đặt kết nối
+            </button>
+            <button type="button" id="gh-push-now-btn" style="padding:9px 18px; border-radius:10px; border:none; background:#0068ff; color:#fff; font-weight:700; font-size:13px; cursor:pointer; box-shadow:0 3px 10px rgba(0,104,255,0.25);">
+              🚀 Đẩy thẳng lên Web
+            </button>
           </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="gh-toggle-cfg-btn" style="padding:9px 14px; border-radius:10px; border:1px solid #8bb9fe; background:#fff; color:#0a2342; font-weight:600; font-size:13px; cursor:pointer;">
-            ⚙️ Cài đặt kết nối
-          </button>
-          <button type="button" id="gh-push-now-btn" style="padding:9px 18px; border-radius:10px; border:none; background:#0068ff; color:#fff; font-weight:700; font-size:13px; cursor:pointer; box-shadow:0 3px 10px rgba(0,104,255,0.25);">
-            🚀 Đẩy thẳng lên Web
-          </button>
-        </div>
-      </div>
 
-      <div id="gh-cfg-form" style="display:${isConfigured ? 'none' : 'grid'}; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-top:14px; padding-top:14px; border-top:1px dashed #9ec5fe;">
-        <div>
-          <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Tên tài khoản GitHub (Username)</label>
-          <input type="text" id="gh-owner" value="${cfg.owner}" placeholder="Ví dụ: laduymanh" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;">
+        <div id="gh-cfg-form" style="display:${isConfigured ? 'none' : 'grid'}; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-top:14px; padding-top:14px; border-top:1px dashed #9ec5fe;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Tên tài khoản GitHub (Username)</label>
+            <input type="text" id="gh-owner" value="${cfg.owner}" placeholder="duymanh10-11-2007" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Tên kho lưu trữ (Repository)</label>
+            <input type="text" id="gh-repo" value="${cfg.repo}" placeholder="dailytuyentinh_dogiadunggiadinh" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Nhánh (Mặc định: main)</label>
+            <input type="text" id="gh-branch" value="${cfg.branch || 'main'}" placeholder="main" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Mã Token GitHub (ghp_...)</label>
+            <input type="password" id="gh-token" value="${cfg.token}" placeholder="Dán mã ghp_... vào đây" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;">
+          </div>
+          <div style="grid-column:1 / -1; text-align:right;">
+            <button type="button" id="gh-save-cfg-btn" style="padding:8px 16px; border-radius:8px; border:none; background:#198754; color:#fff; font-weight:600; font-size:13px; cursor:pointer;">
+              💾 Lưu cấu hình kết nối
+            </button>
+          </div>
         </div>
-        <div>
-          <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Tên kho lưu trữ (Repository)</label>
-          <input type="text" id="gh-repo" value="${cfg.repo}" placeholder="Ví dụ: dogiadung-giadinh" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;">
-        </div>
-        <div>
-          <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Nhánh (Mặc định: main)</label>
-          <input type="text" id="gh-branch" value="${cfg.branch || 'main'}" placeholder="main" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;">
-        </div>
-        <div>
-          <label style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Mã Token GitHub (ghp_...)</label>
-          <input type="password" id="gh-token" value="${cfg.token}" placeholder="Dán mã ghp_... vào đây" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;">
-        </div>
-        <div style="grid-column:1 / -1; text-align:right;">
-          <button type="button" id="gh-save-cfg-btn" style="padding:8px 16px; border-radius:8px; border:none; background:#198754; color:#fff; font-weight:600; font-size:13px; cursor:pointer;">
-            💾 Lưu cấu hình kết nối
-          </button>
-        </div>
-      </div>
-    `;
+      `;
 
-    const target = document.querySelector('main, .admin-container, .container, header');
-    if (target && target.tagName === 'HEADER') {
-      target.insertAdjacentElement('afterend', panel);
-    } else if (target) {
-      target.insertAdjacentElement('afterbegin', panel);
-    } else {
-      document.body.insertAdjacentElement('afterbegin', panel);
+      const target = document.querySelector('main, .admin-container, .container, header');
+      if (target && target.tagName === 'HEADER') {
+        target.insertAdjacentElement('afterend', panel);
+      } else if (target) {
+        target.insertAdjacentElement('afterbegin', panel);
+      } else {
+        document.body.insertAdjacentElement('afterbegin', panel);
+      }
+
+      const cfgForm = document.getElementById('gh-cfg-form');
+      const statusEl = document.getElementById('gh-sync-status');
+
+      document.getElementById('gh-toggle-cfg-btn').addEventListener('click', () => {
+        cfgForm.style.display = cfgForm.style.display === 'none' ? 'grid' : 'none';
+      });
+
+      document.getElementById('gh-save-cfg-btn').addEventListener('click', () => {
+        const nextCfg = {
+          owner: document.getElementById('gh-owner').value.trim(),
+          repo: document.getElementById('gh-repo').value.trim(),
+          branch: document.getElementById('gh-branch').value.trim() || 'main',
+          token: document.getElementById('gh-token').value.trim()
+        };
+        if (!nextCfg.owner || !nextCfg.repo || !nextCfg.token) {
+          alert('Vui lòng nhập đầy đủ Tên tài khoản, Tên kho lưu trữ và Mã Token!');
+          return;
+        }
+        saveConfig(nextCfg);
+        cfgForm.style.display = 'none';
+        statusEl.innerHTML = `✅ Đã lưu kết nối tới kho: <b>${nextCfg.owner}/${nextCfg.repo}</b> (nhánh ${nextCfg.branch})`;
+      });
+
+      document.getElementById('gh-push-now-btn').addEventListener('click', async () => {
+        const currentCfg = getConfig();
+        if (!currentCfg.owner || !currentCfg.repo || !currentCfg.token) {
+          cfgForm.style.display = 'grid';
+          alert('Bạn hãy nhập thông tin kết nối GitHub trước khi đẩy dữ liệu!');
+          return;
+        }
+
+        const raw = localStorage.getItem(DATA_KEY);
+        const parsedData = raw ? JSON.parse(raw) : (window.DEFAULT_STORE_DATA || null);
+        if (!parsedData) {
+          alert('Chưa tìm thấy dữ liệu sản phẩm để đẩy. Hãy lưu ít nhất một thay đổi trước!');
+          return;
+        }
+
+        const pushBtn = document.getElementById('gh-push-now-btn');
+        pushBtn.disabled = true;
+        pushBtn.textContent = '⏳ Đang đẩy lên GitHub...';
+        statusEl.innerHTML = '⏳ Đang kết nối GitHub và cập nhật file <b>data.js</b>...';
+
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(currentCfg.owner)}/${encodeURIComponent(currentCfg.repo)}/contents/data.js`;
+        const branchName = currentCfg.branch || 'main';
+
+        async function getLatestSha() {
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branchName)}&t=${Date.now()}`, {
+            cache: 'no-store',
+            headers: {
+              'Authorization': `Bearer ${currentCfg.token}`,
+              'Accept': 'application/vnd.github+json'
+            }
+          });
+          if (!getRes.ok) return null;
+          const fileInfo = await getRes.json();
+          return fileInfo.sha || null;
+        }
+
+        async function pushFile(sha) {
+          const bodyPayload = {
+            message: 'Cập nhật sản phẩm & thông tin cửa hàng từ Admin',
+            content: base64Content,
+            branch: branchName
+          };
+          if (sha) bodyPayload.sha = sha;
+
+          return fetch(apiUrl, {
+            method: 'PUT',
+            cache: 'no-store',
+            headers: {
+              'Authorization': `Bearer ${currentCfg.token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(bodyPayload)
+          });
+        }
+
+        try {
+          parsedData.updatedAt = Date.now();
+          parsedData.adminPin = getAdminPin();
+          localStorage.setItem(DATA_KEY, JSON.stringify(parsedData));
+
+          const fileContent = `/* Tự động cập nhật từ Bảng điều khiển Admin */\nwindow.DEFAULT_STORE_DATA = ${JSON.stringify(parsedData, null, 2)};\n`;
+          var base64Content = utf8ToBase64(fileContent);
+
+          let currentSha = await getLatestSha();
+          let putRes = await pushFile(currentSha);
+
+          if (putRes.status === 409) {
+            currentSha = await getLatestSha();
+            putRes = await pushFile(currentSha);
+          }
+
+          if (!putRes.ok) {
+            const errData = await putRes.json().catch(() => ({}));
+            throw new Error(errData.message || `Lỗi HTTP ${putRes.status}`);
+          }
+
+          const nowTime = new Date().toLocaleTimeString('vi-VN');
+          statusEl.innerHTML = `<span style="color:#198754; font-weight:700;">✅ Đã đẩy lên thành công lúc ${nowTime}! Trang web Render sẽ tự cập nhật sau ~30 giây.</span>`;
+        } catch (err) {
+          statusEl.innerHTML = `<span style="color:#dc3545; font-weight:700;">❌ Lỗi đồng bộ: ${err.message}</span>`;
+        } finally {
+          pushBtn.disabled = false;
+          pushBtn.textContent = '🚀 Đẩy thẳng lên Web';
+        }
+      });
     }
 
-    const cfgForm = document.getElementById('gh-cfg-form');
-    const statusEl = document.getElementById('gh-sync-status');
-
-    document.getElementById('gh-toggle-cfg-btn').addEventListener('click', () => {
-      cfgForm.style.display = cfgForm.style.display === 'none' ? 'grid' : 'none';
-    });
-
-    document.getElementById('gh-save-cfg-btn').addEventListener('click', () => {
-      const nextCfg = {
-        owner: document.getElementById('gh-owner').value.trim(),
-        repo: document.getElementById('gh-repo').value.trim(),
-        branch: document.getElementById('gh-branch').value.trim() || 'main',
-        token: document.getElementById('gh-token').value.trim()
-      };
-      if (!nextCfg.owner || !nextCfg.repo || !nextCfg.token) {
-        alert('Vui lòng nhập đầy đủ Tên tài khoản, Tên kho lưu trữ và Mã Token!');
-        return;
-      }
-      saveConfig(nextCfg);
-      cfgForm.style.display = 'none';
-      statusEl.innerHTML = `✅ Đã lưu kết nối tới kho: <b>${nextCfg.owner}/${nextCfg.repo}</b> (nhánh ${nextCfg.branch})`;
-    });
-
-    document.getElementById('gh-push-now-btn').addEventListener('click', async () => {
-      const currentCfg = getConfig();
-      if (!currentCfg.owner || !currentCfg.repo || !currentCfg.token) {
-        cfgForm.style.display = 'grid';
-        alert('Bạn hãy nhập thông tin kết nối GitHub trước khi đẩy dữ liệu!');
-        return;
-      }
-
-      const raw = localStorage.getItem(DATA_KEY);
-      if (!raw) {
-        alert('Chưa tìm thấy dữ liệu sản phẩm để đẩy. Hãy lưu ít nhất một thay đổi trước!');
-        return;
-      }
-
-      const pushBtn = document.getElementById('gh-push-now-btn');
-      pushBtn.disabled = true;
-      pushBtn.textContent = '⏳ Đang đẩy lên GitHub...';
-      statusEl.innerHTML = '⏳ Đang kết nối GitHub và cập nhật file <b>data.js</b>...';
-
-      try {
-        const parsedData = JSON.parse(raw);
-        parsedData.updatedAt = Date.now();
-        localStorage.setItem(DATA_KEY, JSON.stringify(parsedData));
-
-        const fileContent = `/* Tự động cập nhật từ Bảng điều khiển Admin */\nwindow.DEFAULT_STORE_DATA = ${JSON.stringify(parsedData, null, 2)};\n`;
-        const base64Content = utf8ToBase64(fileContent);
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(currentCfg.owner)}/${encodeURIComponent(currentCfg.repo)}/contents/data.js`;
-
-        /* Lấy mã SHA hiện tại của file data.js trên GitHub (nếu đã có) */
-        let currentSha = null;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(currentCfg.branch || 'main')}`, {
-          headers: {
-            'Authorization': `Bearer ${currentCfg.token}`,
-            'Accept': 'application/vnd.github+json'
-          }
-        });
-        if (getRes.ok) {
-          const fileInfo = await getRes.json();
-          currentSha = fileInfo.sha;
-        }
-
-        /* Gửi file data.js mới đè lên GitHub */
-        const bodyPayload = {
-          message: 'Cập nhật sản phẩm & thông tin cửa hàng từ Admin',
-          content: base64Content,
-          branch: currentCfg.branch || 'main'
-        };
-        if (currentSha) bodyPayload.sha = currentSha;
-
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${currentCfg.token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(bodyPayload)
-        });
-
-        if (!putRes.ok) {
-          const errData = await putRes.json().catch(() => ({}));
-          throw new Error(errData.message || `Lỗi HTTP ${putRes.status}`);
-        }
-
-        const nowTime = new Date().toLocaleTimeString('vi-VN');
-        statusEl.innerHTML = `<span style="color:#198754; font-weight:700;">✅ Đã đẩy lên thành công lúc ${nowTime}! Trang web Render sẽ tự cập nhật sau ~30 giây.</span>`;
-      } catch (err) {
-        statusEl.innerHTML = `<span style="color:#dc3545; font-weight:700;">❌ Lỗi đồng bộ: ${err.message} (Kiểm tra lại tên kho hoặc mã Token)</span>`;
-      } finally {
-        pushBtn.disabled = false;
-        pushBtn.textContent = '🚀 Đẩy thẳng lên Web';
-      }
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountSyncBar);
-  } else {
-    mountSyncBar();
-  }
-})();
-</script>
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountSyncBar);
+    } else {
+      mountSyncBar();
+    }
+  })();
+  </script>
 </body>
 </html>
