@@ -60,16 +60,23 @@
       width: 100%; height: 48px;
       border: 2px solid var(--border); border-radius: 12px;
       text-align: center; font-size: 18px; font-weight: 800;
-      letter-spacing: 3px; padding: 0 44px; outline: none;
+      letter-spacing: 2px; padding: 0 46px; outline: none;
+      background: #ffffff; color: var(--navy);
     }
     .pin-input:focus { border-color: var(--navy); }
+    /* Ẩn nút con mắt mặc định của Edge/IE để tránh đè lên nút con mắt tùy chỉnh */
+    .pin-input::-ms-reveal,
+    .pin-input::-ms-clear {
+      display: none;
+    }
     .pin-eye-btn {
       position: absolute;
-      right: 10px;
+      right: 8px;
       top: 50%;
       transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
       border: none;
       background: transparent;
       color: var(--muted);
@@ -90,6 +97,7 @@
       border: none; border-radius: 12px;
       font-size: 15px; font-weight: 700; cursor: pointer;
     }
+    .pin-btn:hover { background: var(--navy-light); }
     .pin-hint { font-size: 12px; color: var(--muted); margin-top: 12px; }
     .pin-back { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--navy); font-weight: 600; text-decoration: none; }
 
@@ -517,12 +525,85 @@
         || '1234';
     }
 
+    /* ── 1. XỬ LÝ MÃ PIN & CON MẮT HIỆN MẬT KHẨU (ƯU TIÊN CHẠY TRƯỚC) ── */
+    const pinGate = document.getElementById('pin-gate');
+    const pinInput = document.getElementById('pin-input');
+    const pinSubmit = document.getElementById('pin-submit');
+    const togglePinEye = document.getElementById('toggle-pin-eye');
+
+    if (togglePinEye && pinInput) {
+      togglePinEye.addEventListener('click', function (e) {
+        e.preventDefault();
+        const isHidden = pinInput.type === 'password';
+        pinInput.type = isHidden ? 'text' : 'password';
+        togglePinEye.innerHTML = isHidden
+          ? '<i class="fa-solid fa-eye-slash"></i>'
+          : '<i class="fa-solid fa-eye"></i>';
+        pinInput.focus();
+      });
+    }
+
+    function checkPin() {
+      const entered = (pinInput.value || '').trim();
+      if (!entered) {
+        alert('Vui lòng nhập mã PIN!');
+        pinInput.focus();
+        return;
+      }
+      if (entered === String(getAdminPin()).trim()) {
+        pinGate.style.display = 'none';
+        sessionStorage.setItem('admin_unlocked', '1');
+      } else {
+        alert('❌ Sai mã PIN! Hãy thử lại.');
+        pinInput.value = '';
+        pinInput.focus();
+      }
+    }
+
+    if (sessionStorage.getItem('admin_unlocked') === '1' && pinGate) {
+      pinGate.style.display = 'none';
+    }
+
+    if (pinSubmit) pinSubmit.addEventListener('click', checkPin);
+    if (pinInput) {
+      pinInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkPin();
+        }
+      });
+    }
+
+    /* ── 2. KHỞI TẠO DỮ LIỆU AN TOÀN ── */
+    const FALLBACK_STORE_DATA = {
+      adminPin: '1234',
+      storeInfo: {
+        name: 'Đồ Gia Dụng Gia Đình',
+        phone: '0356709974',
+        zalo: 'https://zalo.me/0356709974',
+        address: '',
+        hours: '',
+        slogan: '',
+        subSlogan: ''
+      },
+      categories: [],
+      products: []
+    };
+
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.products)) {
+            return parsed;
+          }
+        }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(window.DEFAULT_STORE_DATA));
+      if (window.DEFAULT_STORE_DATA && typeof window.DEFAULT_STORE_DATA === 'object') {
+        return JSON.parse(JSON.stringify(window.DEFAULT_STORE_DATA));
+      }
+      return JSON.parse(JSON.stringify(FALLBACK_STORE_DATA));
     }
 
     let storeData = loadData();
@@ -542,42 +623,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    /* ── 1. XỬ LÝ MÃ PIN & CON MẮT HIỆN MẬT KHẨU ── */
-    const pinGate = document.getElementById('pin-gate');
-    const pinInput = document.getElementById('pin-input');
-    const pinSubmit = document.getElementById('pin-submit');
-    const togglePinEye = document.getElementById('toggle-pin-eye');
-
-    if (togglePinEye) {
-      togglePinEye.addEventListener('click', () => {
-        const isHidden = pinInput.type === 'password';
-        pinInput.type = isHidden ? 'text' : 'password';
-        togglePinEye.innerHTML = isHidden
-          ? '<i class="fa-solid fa-eye-slash"></i>'
-          : '<i class="fa-solid fa-eye"></i>';
-        pinInput.focus();
-      });
-    }
-
-    function checkPin() {
-      if (pinInput.value.trim() === getAdminPin()) {
-        pinGate.style.display = 'none';
-        sessionStorage.setItem('admin_unlocked', '1');
-      } else {
-        alert('❌ Sai mã PIN! Hãy thử lại.');
-        pinInput.value = '';
-        pinInput.focus();
-      }
-    }
-
-    if (sessionStorage.getItem('admin_unlocked') === '1') {
-      pinGate.style.display = 'none';
-    }
-
-    pinSubmit.addEventListener('click', checkPin);
-    pinInput.addEventListener('keydown', e => { if (e.key === 'Enter') checkPin(); });
-
-    /* ── 2. CHUYỂN TAB ── */
+    /* ── 3. CHUYỂN TAB ── */
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -587,7 +633,7 @@
       });
     });
 
-    /* ── 3. NÉN ẢNH CHỤP TỪ ĐIỆN THOẠI ── */
+    /* ── 4. NÉN ẢNH CHỤP TỪ ĐIỆN THOẠI ── */
     function compressImage(file, maxWidth, quality, callback) {
       const reader = new FileReader();
       reader.onload = function (event) {
@@ -628,7 +674,7 @@
       imgPreview.src = this.value.trim() || 'giadung.png';
     });
 
-    /* ── 4. RENDER DANH MỤC & SẢN PHẨM ── */
+    /* ── 5. RENDER DANH MỤC & SẢN PHẨM ── */
     function refreshAll() {
       document.getElementById('count-prod').textContent = storeData.products.length;
       document.getElementById('count-cate').textContent = storeData.categories.length;
@@ -717,7 +763,7 @@
       `).join('');
     }
 
-    /* ── 5. THÊM / SỬA / XÓA SẢN PHẨM ── */
+    /* ── 6. THÊM / SỬA / XÓA SẢN PHẨM ── */
     document.getElementById('product-form').addEventListener('submit', function (e) {
       e.preventDefault();
       const editId = document.getElementById('edit-prod-id').value;
@@ -790,7 +836,7 @@
     document.getElementById('admin-filter-cate').addEventListener('change', renderProductList);
     document.getElementById('admin-search-prod').addEventListener('input', renderProductList);
 
-    /* ── 6. THÊM / SỬA / XÓA / DI CHUYỂN Ô DANH MỤC ── */
+    /* ── 7. THÊM / SỬA / XÓA / DI CHUYỂN Ô DANH MỤC ── */
     document.getElementById('category-form').addEventListener('submit', function (e) {
       e.preventDefault();
       const editId = document.getElementById('edit-cate-id').value;
@@ -858,7 +904,7 @@
       saveData();
     }
 
-    /* ── 7. CÀI ĐẶT THÔNG TIN SHOP & ĐỔI PIN ── */
+    /* ── 8. CÀI ĐẶT THÔNG TIN SHOP & ĐỔI PIN ── */
     function fillStoreSettings() {
       const info = storeData.storeInfo || {};
       document.getElementById('set-name').value = info.name || '';
@@ -900,20 +946,20 @@
     document.getElementById('reset-default-btn').addEventListener('click', () => {
       if (confirm('Khôi phục toàn bộ danh mục & sản phẩm về mặc định ban đầu?')) {
         localStorage.removeItem(STORAGE_KEY);
-        storeData = JSON.parse(JSON.stringify(window.DEFAULT_STORE_DATA));
+        storeData = window.DEFAULT_STORE_DATA
+          ? JSON.parse(JSON.stringify(window.DEFAULT_STORE_DATA))
+          : JSON.parse(JSON.stringify(FALLBACK_STORE_DATA));
         refreshAll();
         alert('✅ Đã khôi phục dữ liệu gốc!');
       }
     });
 
-    /* ── 8. XUẤT FILE DATA.JS ĐỂ ĐỒNG BỘ ONLINE ── */
+    /* ── 9. XUẤT FILE DATA.JS ĐỂ ĐỒNG BỘ ONLINE ── */
     document.getElementById('export-data-btn').addEventListener('click', () => {
       storeData.updatedAt = Date.now();
       const fileContent =
-        '/* File dữ liệu xuất từ Bảng Điều Khiển Đồ Gia Dụng Gia Đình */
-' +
-        'window.DEFAULT_STORE_DATA = ' + JSON.stringify(storeData, null, 2) + ';
-';
+        '/* File dữ liệu xuất từ Bảng Điều Khiển Đồ Gia Dụng Gia Đình */\n' +
+        'window.DEFAULT_STORE_DATA = ' + JSON.stringify(storeData, null, 2) + ';\n';
 
       const blob = new Blob([fileContent], { type: 'application/javascript;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -929,7 +975,7 @@
     refreshAll();
   </script>
 
-  <!-- ── 9. ĐỒNG BỘ TRỰC TIẾP LÊN GITHUB (CHỐNG LỖI CACHE SHA) ── -->
+  <!-- ── 10. ĐỒNG BỘ TRỰC TIẾP LÊN GITHUB (CHỐNG LỖI CACHE SHA) ── -->
   <script>
   (function initGitHubAutoSync() {
     const GH_CFG_KEY = 'giadung_github_sync_cfg_v1';
@@ -1114,9 +1160,7 @@
           parsedData.adminPin = getAdminPin();
           localStorage.setItem(DATA_KEY, JSON.stringify(parsedData));
 
-          const fileContent = `/* Tự động cập nhật từ Bảng điều khiển Admin */
-window.DEFAULT_STORE_DATA = ${JSON.stringify(parsedData, null, 2)};
-`;
+          const fileContent = `/* Tự động cập nhật từ Bảng điều khiển Admin */\nwindow.DEFAULT_STORE_DATA = ${JSON.stringify(parsedData, null, 2)};\n`;
           var base64Content = utf8ToBase64(fileContent);
 
           let currentSha = await getLatestSha();
