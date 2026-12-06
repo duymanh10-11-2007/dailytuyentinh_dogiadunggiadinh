@@ -51,13 +51,39 @@
     .pin-card img { width: 64px; height: 64px; border-radius: 14px; margin: 0 auto 12px; }
     .pin-card h1 { font-size: 20px; color: var(--navy); margin-bottom: 6px; }
     .pin-card p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .pin-input-wrap {
+      position: relative;
+      width: 100%;
+      margin-bottom: 12px;
+    }
     .pin-input {
       width: 100%; height: 48px;
       border: 2px solid var(--border); border-radius: 12px;
-      text-align: center; font-size: 20px; font-weight: 800;
-      letter-spacing: 6px; margin-bottom: 12px; outline: none;
+      text-align: center; font-size: 18px; font-weight: 800;
+      letter-spacing: 3px; padding: 0 44px; outline: none;
     }
     .pin-input:focus { border-color: var(--navy); }
+    .pin-eye-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+    .pin-eye-btn:hover {
+      color: var(--navy);
+      background: #f1f5f9;
+    }
     .pin-btn {
       width: 100%; height: 48px;
       background: var(--navy); color: #fff;
@@ -258,7 +284,12 @@
       <img src="logo.png" alt="Logo" onerror="this.src='giadung.png'">
       <h1>Bảng Điều Khiển Chủ Shop</h1>
       <p>Nhập mã PIN quản lý để thêm, sửa, xóa sản phẩm và các ô danh mục trên trang web.</p>
-      <input type="password" id="pin-input" class="pin-input" maxlength="32" inputmode="numeric" placeholder="••••">
+      <div class="pin-input-wrap">
+        <input type="password" id="pin-input" class="pin-input" maxlength="32" autocomplete="current-password" placeholder="Nhập mật khẩu">
+        <button type="button" id="toggle-pin-eye" class="pin-eye-btn" aria-label="Hiện hoặc ẩn mật khẩu" title="Hiện / Ẩn mật khẩu">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
       <button type="button" id="pin-submit" class="pin-btn">Mở bảng điều khiển</button>
       <div class="pin-hint">Mã PIN mặc định ban đầu: <b>1234</b> (Có thể đổi bên trong)</div>
       <a href="index.html" class="pin-back">← Quay lại trang chủ cửa hàng</a>
@@ -511,10 +542,22 @@
         .replace(/"/g, '&quot;');
     }
 
-    /* ── 1. XỬ LÝ MÃ PIN ── */
+    /* ── 1. XỬ LÝ MÃ PIN & CON MẮT HIỆN MẬT KHẨU ── */
     const pinGate = document.getElementById('pin-gate');
     const pinInput = document.getElementById('pin-input');
     const pinSubmit = document.getElementById('pin-submit');
+    const togglePinEye = document.getElementById('toggle-pin-eye');
+
+    if (togglePinEye) {
+      togglePinEye.addEventListener('click', () => {
+        const isHidden = pinInput.type === 'password';
+        pinInput.type = isHidden ? 'text' : 'password';
+        togglePinEye.innerHTML = isHidden
+          ? '<i class="fa-solid fa-eye-slash"></i>'
+          : '<i class="fa-solid fa-eye"></i>';
+        pinInput.focus();
+      });
+    }
 
     function checkPin() {
       if (pinInput.value.trim() === getAdminPin()) {
@@ -867,8 +910,10 @@
     document.getElementById('export-data-btn').addEventListener('click', () => {
       storeData.updatedAt = Date.now();
       const fileContent =
-        '/* File dữ liệu xuất từ Bảng Điều Khiển Đồ Gia Dụng Gia Đình */\n' +
-        'window.DEFAULT_STORE_DATA = ' + JSON.stringify(storeData, null, 2) + ';\n';
+        '/* File dữ liệu xuất từ Bảng Điều Khiển Đồ Gia Dụng Gia Đình */
+' +
+        'window.DEFAULT_STORE_DATA = ' + JSON.stringify(storeData, null, 2) + ';
+';
 
       const blob = new Blob([fileContent], { type: 'application/javascript;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -1069,7 +1114,9 @@
           parsedData.adminPin = getAdminPin();
           localStorage.setItem(DATA_KEY, JSON.stringify(parsedData));
 
-          const fileContent = `/* Tự động cập nhật từ Bảng điều khiển Admin */\nwindow.DEFAULT_STORE_DATA = ${JSON.stringify(parsedData, null, 2)};\n`;
+          const fileContent = `/* Tự động cập nhật từ Bảng điều khiển Admin */
+window.DEFAULT_STORE_DATA = ${JSON.stringify(parsedData, null, 2)};
+`;
           var base64Content = utf8ToBase64(fileContent);
 
           let currentSha = await getLatestSha();
