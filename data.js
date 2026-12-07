@@ -1,6 +1,6 @@
 /* Tự động cập nhật từ Bảng điều khiển Admin */
 window.DEFAULT_STORE_DATA = {
-  "updatedAt": 1796515227022,
+  "updatedAt": 1796617128938,
   "storeInfo": {
     "name": "Đại Lý Tuyến Tình",
     "slogan": "Chất lượng cho từng căn bếp – Tin dùng cho mọi gia đình",
@@ -13,16 +13,16 @@ window.DEFAULT_STORE_DATA = {
   },
   "categories": [
     {
-      "id": "gas",
-      "icon": "🔥",
-      "name": "Gas & phụ kiện",
-      "desc": "Bình gas chính hãng cân đủ ký, van điều áp ngắt gas tự động, dây dẫn an toàn"
-    },
-    {
       "id": "bep",
       "icon": "🍳",
       "name": "Thiết bị bếp",
       "desc": "Bếp gas đôi, bếp từ, nồi cơm điện, ấm siêu tốc, máy xay phục vụ căn bếp gia đình"
+    },
+    {
+      "id": "gas",
+      "icon": "🔥",
+      "name": "Gas & phụ kiện",
+      "desc": "Bình gas chính hãng cân đủ ký, van điều áp ngắt gas tự động, dây dẫn an toàn"
     },
     {
       "id": "nuoc",
