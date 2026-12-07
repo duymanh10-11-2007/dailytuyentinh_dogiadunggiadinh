@@ -1,13 +1,13 @@
 /* Tự động cập nhật từ Bảng điều khiển Admin */
 window.DEFAULT_STORE_DATA = {
-  "updatedAt": 1796617201605,
+  "updatedAt": 1796617500051,
   "storeInfo": {
     "name": "Đại Lý Tuyến Tình",
     "slogan": "Chất lượng cho từng căn bếp – Tin dùng cho mọi gia đình",
     "subSlogan": "Chuyên cung cấp Gas chính hãng & Đồ gia dụng thiết yếu tại Hải Hưng. Giao tận nhà miễn phí bán kính 5km, bảo hành uy tín.",
     "phone": "0356709974",
     "zalo": "https://zalo.me/0356709974",
-    "address": "Số nhà 779, Thôn hà Quang, xã Hải Hưng, tỉnh Ninh Bình",
+    "address": "Số nhà 779, Thôn hà Quang, xã Hải Hưng, tỉnh Nam Định",
     "hours": "Mở cửa: 05:30 – 22:00 hàng ngày (Giao Gas 24/7)",
     "email": "duymanh10112007@gmail.com"
   },
