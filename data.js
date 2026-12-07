@@ -1,6 +1,6 @@
 /* Tự động cập nhật từ Bảng điều khiển Admin */
 window.DEFAULT_STORE_DATA = {
-  "updatedAt": 1796617128938,
+  "updatedAt": 1796617201605,
   "storeInfo": {
     "name": "Đại Lý Tuyến Tình",
     "slogan": "Chất lượng cho từng căn bếp – Tin dùng cho mọi gia đình",
