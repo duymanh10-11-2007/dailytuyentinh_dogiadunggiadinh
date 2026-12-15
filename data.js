@@ -1,8 +1,8 @@
 /* Tự động cập nhật từ Bảng điều khiển Admin */
 window.DEFAULT_STORE_DATA = {
-  "updatedAt": 1796617584605,
+  "updatedAt": 1797324978227,
   "storeInfo": {
-    "name": "Đại Lý Tuyến Tình",
+    "name": "Duy Mạnh Store",
     "slogan": "Chất lượng cho từng căn bếp – Tin dùng cho mọi gia đình",
     "subSlogan": "Chuyên cung cấp Gas chính hãng & Đồ gia dụng thiết yếu tại Hải Hưng. Giao tận nhà miễn phí bán kính 5km, bảo hành uy tín.",
     "phone": "0356709974",
